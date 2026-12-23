@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="alabaster">
+<html lang="en" data-theme="alabaster" data-font-style="editorial" data-hero-layout="split" data-corner-style="soft">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
   <title>Chee Loong Studios — CL App Studios | JustTaxLah!, StagePulseSuper &amp; Quiet Horizon</title>
   <meta name="description" content="Chee Loong App Studios (CL App Studios) — Independent software studio of Keloth Chee Loong Justyn Dylan. Explore JustTaxLah!, StagePulseSuper, and Quiet Horizon across Web, Apple, Android, and HarmonyOS." />
   <meta property="og:title" content="Chee Loong Studios — CL App Studios" />
@@ -51,7 +52,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-pill" id="themeToggleBtn" aria-label="Switch studio theme" title="Toggle Daylight Alabaster / Studio Obsidian Pine">
+        <button type="button" class="icon-pill" id="themeToggleBtn" aria-label="Switch studio theme" title="Toggle Daylight / Obsidian Theme">
           <span id="themeToggleIcon" aria-hidden="true"></span>
           <span class="hide-sm" id="themeToggleLabel">Obsidian</span>
         </button>
@@ -63,13 +64,18 @@
           <span class="hide-md">GitHub</span>
         </a>
 
-        <a class="btn btn-pine btn-sm" href="/studio" data-route="studio" data-nav="studio">
+        <!-- Visible ONLY when signed in as Creator -->
+        <a class="btn btn-pine btn-sm" id="headerCreatorStudioBtn" href="/studio" data-route="studio" data-nav="studio" hidden>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
-            <path d="M19 3v4M21 5h-4" />
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4L16.5 3.5z" />
           </svg>
-          <span>Studio CMS</span>
+          <span>Creator Studio</span>
         </a>
+
+        <button type="button" class="icon-pill" id="headerSignOutBtn" hidden title="Sign out of Creator Studio">
+          <span>Sign Out</span>
+        </button>
 
         <button type="button" class="icon-pill mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Toggle navigation menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -88,7 +94,7 @@
           <li><a href="/products" data-route="products" data-nav="products">Products</a></li>
           <li><a href="/platforms" data-route="platforms" data-nav="platforms">Platforms</a></li>
           <li><a href="/about" data-route="about" data-nav="about">About &amp; Creator</a></li>
-          <li><a href="/studio" data-route="studio" data-nav="studio">Studio CMS &amp; Gemini Co-Author</a></li>
+          <li><a href="/studio" data-route="studio" data-nav="studio" id="mobileCreatorNavLink">Creator Sign In</a></li>
         </ul>
       </div>
     </nav>
@@ -99,7 +105,7 @@
        ========================================================================= -->
   <main id="main-content" tabindex="-1">
 
-    <!-- VIEW 1: STUDIO HOME (Adri 50/50 Editorial Hero + Syncra Dark Index + Case-Study Showcase) -->
+    <!-- VIEW 1: STUDIO HOME -->
     <div id="view-home" class="page-view" data-view="home">
       <section class="hero-band" aria-labelledby="heroHeadline">
         <div class="container hero-grid">
@@ -121,20 +127,16 @@
               <a class="btn btn-brass-outline" href="/about" data-route="about">
                 <span id="heroSecondaryCta">Meet the Creator</span>
               </a>
-              <a class="btn btn-ghost" href="/studio" data-route="studio">
-                <span>Add App with Gemini</span>
-              </a>
             </div>
 
             <div class="hero-footnote">
-              <span>Brand Icon:</span>
+              <span>Brand:</span>
               <strong>CL App Studios</strong>
               <span aria-hidden="true">&middot;</span>
               <a href="https://github.com/jdkeloth" id="heroGithubLink" target="_blank" rel="noopener noreferrer">github.com/jdkeloth &#8599;</a>
             </div>
           </div>
 
-          <!-- Interactive Flagship Visual Stage (Adri Framed Gallery Card) -->
           <div class="hero-stage-col">
             <div class="hero-stage-card" id="heroStageCard">
               <div class="hero-stage-chrome">
@@ -172,7 +174,7 @@
       </section>
 
       <!-- SYNCRA-INSPIRED ARCHITECTURAL DARK PINE PRODUCT INDEX BAND -->
-      <section class="pine-index-band" aria-labelledby="indexBandTitle">
+      <section class="pine-index-band" id="homeIndexBandSection" aria-labelledby="indexBandTitle">
         <div class="container">
           <div class="pine-index-head">
             <div>
@@ -205,7 +207,7 @@
       </section>
 
       <!-- STUDIO APPROACH / 4 EDITORIAL PILLARS -->
-      <section class="pillars-section" aria-labelledby="pillarsHeading">
+      <section class="pillars-section" id="homePillarsSection" aria-labelledby="pillarsHeading">
         <div class="container">
           <div class="section-header-row">
             <div>
@@ -222,7 +224,7 @@
       </section>
 
       <!-- CREATOR SPOTLIGHT BAND -->
-      <section class="creator-teaser-section" aria-labelledby="creatorTeaserHeading">
+      <section class="creator-teaser-section" id="homeCreatorSection" aria-labelledby="creatorTeaserHeading">
         <div class="container creator-teaser-grid">
           <figure class="creator-portrait-frame">
             <button type="button" class="portrait-zoom-btn" id="homeCreatorZoomBtn" aria-label="Enlarge portrait of Keloth Chee Loong Justyn Dylan">
@@ -241,26 +243,8 @@
 
             <div class="hero-cta-row">
               <a class="btn btn-pine" href="/about" data-route="about">Read Full About &amp; Creator Story &rarr;</a>
-              <a class="btn btn-brass-outline" id="homePortfolioLink" href="https://justynkeloth.online" target="_blank" rel="noopener noreferrer">Career Portfolio &#8599;</a>
+              <a class="btn btn-brass-outline" id="homePortfolioLink" href="https://justyn-portfolio.clappstudio.workers.dev" target="_blank" rel="noopener noreferrer">Career Portfolio &#8599;</a>
               <a class="btn btn-ghost" id="homeGithubLink" href="https://github.com/jdkeloth" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- GEMINI CO-AUTHOR FUTURE APPS BANNER -->
-      <section class="gemini-callout-band" aria-labelledby="geminiCalloutTitle">
-        <div class="container">
-          <div class="gemini-callout-card">
-            <div class="gemini-callout-copy">
-              <div class="mono-kicker brass-text">EDITABLE STUDIO · GEMINI CO-AUTHOR</div>
-              <h2 id="geminiCalloutTitle" class="serif-h2 light-text">Built a new app? Let Gemini write &amp; publish it for you.</h2>
-              <p class="light-muted">
-                Feeling too busy to write marketing copy, platform badges, and specs from scratch? Open the built-in <strong>Studio CMS</strong>, paste your rough notes, GitHub link, AI Studio URL, or screenshots — and Gemini will draft, structure, and add the new product directly into Chee Loong Studios.
-              </p>
-            </div>
-            <div class="gemini-callout-actions">
-              <a class="btn btn-brass" href="/studio" data-route="studio">Open Gemini Studio CMS &rarr;</a>
             </div>
           </div>
         </div>
@@ -313,7 +297,7 @@
                 <div class="mono-kicker">LIVE AVAILABILITY MATRIX</div>
                 <h2 class="serif-h2">Product &times; Platform Matrix</h2>
               </div>
-              <a class="btn btn-pine btn-sm" href="/studio" data-route="studio">+ Add Future App</a>
+              <a class="btn btn-pine btn-sm" id="platformsAddAppBtn" href="/studio" data-route="studio" hidden>+ Add App</a>
             </div>
             <div class="table-scroll">
               <table class="platform-matrix-table" id="platformMatrixTable"></table>
@@ -345,7 +329,6 @@
         </div>
       </section>
 
-      <!-- Brand Story & CL Emblem Meaning -->
       <section class="brand-story-band">
         <div class="container brand-story-grid">
           <div class="emblem-showcase-card">
@@ -375,7 +358,6 @@
         </div>
       </section>
 
-      <!-- Experience, Education & Verified Certifications -->
       <section class="section-pad">
         <div class="container credentials-grid">
           <div>
@@ -397,369 +379,594 @@
       </section>
     </div>
 
-    <!-- VIEW 6: STUDIO CMS & GEMINI CO-AUTHOR (/studio) -->
+    <!-- VIEW 6: CREATOR LOGIN GATE & PRIVATE CREATOR STUDIO (/studio) -->
     <div id="view-studio" class="page-view" data-view="studio" hidden>
-      <section class="subpage-hero studio-cms-hero">
-        <div class="container">
-          <div class="studio-cms-head">
-            <div>
-              <div class="mono-kicker">CREATOR WORKSPACE · EDITABLE &amp; GEMINI-ASSISTED</div>
-              <h1 class="display-title">Chee Loong Studio CMS</h1>
-              <p class="hero-lead">
-                Add new apps, upload screenshots, update your About page, or hand your raw notes and links to <strong>Gemini AI</strong> to automatically draft and implement updates on your behalf.
-              </p>
-            </div>
-            <div class="studio-runtime-pill" id="studioRuntimePill">
-              <span class="spark-dot" aria-hidden="true"></span>
-              <span id="studioRuntimeLabel">Checking runtime...</span>
-            </div>
-          </div>
 
-          <div class="cms-tabs" role="tablist" aria-label="Studio CMS sections">
-            <button type="button" class="cms-tab" role="tab" aria-selected="true" data-cms-tab="gemini">
-              <span>Gemini AI Co-Author</span>
-            </button>
-            <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="products">
-              <span>Manage Products</span>
-            </button>
-            <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="brand">
-              <span>Brand &amp; Creator Bio</span>
-            </button>
-            <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="sync">
-              <span>GitHub Sync &amp; Settings</span>
-            </button>
+      <!-- PRIVATE CREATOR SIGN-IN / FIRST-TIME SETUP GATE -->
+      <section id="creatorAuthGate" class="section-pad auth-gate-section">
+        <div class="container auth-gate-wrap">
+          <div class="auth-gate-card">
+            <div class="auth-gate-brand">
+              <svg viewBox="0 0 64 64" fill="none" width="56" height="56" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="2.5" />
+                <rect x="8" y="8" width="48" height="48" rx="11" stroke="#D8A25E" stroke-opacity="0.28" stroke-width="1.2" />
+                <path d="M31 20.5C24.4 20.5 19 25.6 19 32C19 38.4 24.4 43.5 31 43.5" stroke="#F7F4EC" stroke-width="4.4" stroke-linecap="round" />
+                <path d="M34.5 19.5V43.5H45.5" stroke="#D8A25E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="44.5" cy="21" r="2.6" fill="#34D399" />
+              </svg>
+              <div>
+                <div class="mono-kicker" style="margin-bottom:4px;">CHEE LOONG APP STUDIOS</div>
+                <h1 class="serif-h2" id="authGateTitle" style="margin:0;">Creator Sign In</h1>
+              </div>
+            </div>
+
+            <p class="cms-hint" id="authGateSubtitle">
+              Sign in as Chee Loong to edit products, customize how the site looks, and publish updates live.
+            </p>
+
+            <div id="authGateStatus" class="cms-toast" role="status" aria-live="polite" hidden></div>
+
+            <!-- FIRST-TIME SETUP FORM (Shown only once until passcode is created) -->
+            <form id="creatorSetupForm" class="cms-form" hidden>
+              <div class="form-field">
+                <label for="setupEmailInput">Creator Email</label>
+                <input type="email" id="setupEmailInput" value="jdkeloth@gmail.com" autocomplete="username" required />
+              </div>
+              <div class="form-field">
+                <label for="setupPasscodeInput">Create Creator Passcode (min. 8 characters)</label>
+                <input type="password" id="setupPasscodeInput" autocomplete="new-password" minlength="8" placeholder="Choose a strong passcode" required />
+              </div>
+              <div class="form-field">
+                <label for="setupPasscodeConfirm">Confirm Passcode</label>
+                <input type="password" id="setupPasscodeConfirm" autocomplete="new-password" minlength="8" placeholder="Re-enter your passcode" required />
+              </div>
+              <button type="submit" class="btn btn-pine" id="creatorSetupSubmitBtn">Create Creator Account &amp; Sign In</button>
+            </form>
+
+            <!-- RETURNING CREATOR LOGIN FORM -->
+            <div id="creatorLoginBox" hidden>
+              <div id="passkeySignInBlock" hidden style="margin-bottom:18px;">
+                <button type="button" class="btn btn-pine" id="passkeyLoginBtn" style="width:100%;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a5 5 0 00-5 5v2a5 5 0 0010 0V7a5 5 0 00-5-5z" />
+                    <path d="M5 19a7 7 0 0114 0" />
+                  </svg>
+                  <span>Sign In with Touch ID / Face ID / Passkey</span>
+                </button>
+                <div class="auth-or-divider"><span>or use your passcode</span></div>
+              </div>
+
+              <form id="creatorLoginForm" class="cms-form">
+                <div class="form-field">
+                  <label for="loginEmailInput">Creator Email</label>
+                  <input type="email" id="loginEmailInput" value="jdkeloth@gmail.com" autocomplete="username" readonly />
+                </div>
+                <div class="form-field">
+                  <label for="loginPasscodeInput">Creator Passcode</label>
+                  <input type="password" id="loginPasscodeInput" autocomplete="current-password" placeholder="Enter your Creator passcode" required />
+                </div>
+                <button type="submit" class="btn btn-pine" id="creatorLoginSubmitBtn">Sign In to Creator Studio</button>
+              </form>
+            </div>
+
+            <div class="auth-gate-footer">
+              <a class="editorial-arrow-link" href="/" data-route="home">&larr; Back to Chee Loong Studios</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section-pad">
-        <div class="container">
-          <div id="cmsGlobalToast" class="cms-toast" role="status" aria-live="polite" hidden></div>
-
-          <!-- CMS TAB 1: GEMINI AI CO-AUTHOR ("LAZY MODE") -->
-          <div class="cms-panel" id="cmsPanel-gemini">
-            <div class="cms-two-col">
-              <div class="cms-card">
-                <div class="mono-kicker">GEMINI AUTO-BUILDER ("LAZY MODE")</div>
-                <h2 class="serif-h2">Give Gemini anything — get a polished showcase.</h2>
-                <p class="cms-hint">
-                  Paste rough notes, a GitHub repo link, an AI Studio URL, a README snippet, or feature bullets. Optionally attach screenshots and click <strong>Generate with Gemini</strong>.
+      <!-- AUTHENTICATED CREATOR STUDIO WORKSPACE (Hidden until signed in) -->
+      <div id="creatorStudioWorkspace" hidden>
+        <section class="subpage-hero studio-cms-hero">
+          <div class="container">
+            <div class="studio-cms-head">
+              <div>
+                <div class="mono-kicker">CREATOR STUDIO · SIGNED IN AS CHEE LOONG</div>
+                <h1 class="display-title">Edit Your Studio</h1>
+                <p class="hero-lead">
+                  Customize how Chee Loong App Studios looks, update your products and About page, or ask Gemini to write and publish new apps for you.
                 </p>
-
-                <div class="mode-switch-row" role="group" aria-label="Gemini Co-Author mode">
-                  <button type="button" class="mode-chip" data-gemini-mode="new-app" aria-pressed="true">Add New App</button>
-                  <button type="button" class="mode-chip" data-gemini-mode="edit-site" aria-pressed="false">Edit Existing App / Site</button>
-                </div>
-
-                <!-- Mode A: Add New App -->
-                <div id="geminiNewAppBox">
-                  <div class="form-field">
-                    <label for="geminiRawNotes">Raw Notes, App Idea, README, or Feature Bullets *</label>
-                    <textarea id="geminiRawNotes" rows="6" placeholder="Example: Built HabitLeaf — a calm daily habit tracker for Singapore &amp; Australia students. Has streak freezes, Apple Watch widget, offline PWA, and Gemini daily encouragement. Live at https://habitleaf.clappstudio.workers.dev and GitHub https://github.com/jdkeloth/HabitLeaf. Currently live on Web and coming soon to Apple App Store &amp; Android."></textarea>
-                  </div>
-
-                  <div class="form-grid-2">
-                    <div class="form-field">
-                      <label for="geminiLiveUrl">Live App / AI Studio URL (Optional)</label>
-                      <input type="url" id="geminiLiveUrl" placeholder="https://myapp.clappstudio.workers.dev" />
-                    </div>
-                    <div class="form-field">
-                      <label for="geminiGithubUrl">GitHub Repo URL (Optional)</label>
-                      <input type="url" id="geminiGithubUrl" placeholder="https://github.com/jdkeloth/MyNewApp" />
-                    </div>
-                  </div>
-
-                  <div class="form-field">
-                    <label for="geminiShotUpload">Attach Screenshots (Optional — Gemini inspects &amp; attaches them!)</label>
-                    <input type="file" id="geminiShotUpload" accept="image/*" multiple class="file-input" />
-                    <div id="geminiUploadedThumbs" class="upload-thumbs-row"></div>
-                  </div>
-
-                  <div class="quick-prompts-row">
-                    <span class="mono-micro">TRY SAMPLE:</span>
-                    <button type="button" class="mini-chip" id="fillSampleAppBtn">AussieTax Pro Sample</button>
-                    <button type="button" class="mini-chip" id="fillSampleApp2Btn">KrisFlyer Miles Tracker Sample</button>
-                  </div>
-
-                  <div class="cms-actions-row">
-                    <button type="button" class="btn btn-pine" id="runGeminiDraftBtn">
-                      <span>Draft &amp; Structure with Gemini</span>
-                    </button>
-                    <button type="button" class="btn btn-ghost" id="clearGeminiDraftBtn">Clear</button>
-                  </div>
-                </div>
-
-                <!-- Mode B: Natural Language Site / App Editor -->
-                <div id="geminiEditSiteBox" hidden>
-                  <div class="form-field">
-                    <label for="geminiEditInstruction">Tell Gemini what to update on Chee Loong Studios *</label>
-                    <textarea id="geminiEditInstruction" rows="5" placeholder="Examples:&#10;• Update JustTaxLah status to 'Live on WebApp &amp; Apple App Store' and mark Apple platform as Live.&#10;• Add a new certification 'Google Cloud Digital Leader (2026)' to my About page.&#10;• Polish my Studio hero headline to emphasize Singapore &amp; Australia independent engineering."></textarea>
-                  </div>
-
-                  <div class="quick-prompts-row">
-                    <span class="mono-micro">QUICK IDEAS:</span>
-                    <button type="button" class="mini-chip" data-edit-example="Update JustTaxLah! to mention v6.2 with improved offline speed and add 'Offline PWA' to its tech stack.">Update JustTaxLah!</button>
-                    <button type="button" class="mini-chip" data-edit-example="Add a highlight to my Creator About page noting that Chee Loong App Studios is open for collaborations and product partnerships.">Add Partnership Note</button>
-                  </div>
-
-                  <div class="cms-actions-row">
-                    <button type="button" class="btn btn-pine" id="runGeminiEditBtn">
-                      <span>Prepare Update with Gemini</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div id="geminiStatusBox" class="cms-status-note" hidden></div>
               </div>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <a class="btn btn-brass-outline btn-sm" href="/" data-route="home">Preview Live Site</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="workspaceSignOutBtn">Sign Out</button>
+              </div>
+            </div>
 
-              <!-- Live Preview & One-Click Implement Column -->
-              <div class="cms-card preview-card">
-                <div class="mono-kicker">LIVE IMPLEMENTATION PREVIEW</div>
-                <h2 class="serif-h2">Review &amp; Publish in One Click</h2>
-                <div id="geminiPreviewSlot" class="gemini-preview-slot">
-                  <div class="preview-empty">
-                    <div class="preview-empty-icon" aria-hidden="true">
-                      <svg viewBox="0 0 64 64" fill="none" width="44" height="44">
-                        <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="2.5" />
-                        <path d="M32 16l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12z" fill="#D8A25E" />
-                      </svg>
+            <div class="cms-tabs" role="tablist" aria-label="Creator Studio sections">
+              <button type="button" class="cms-tab" role="tab" aria-selected="true" data-cms-tab="gemini">
+                <span>Gemini Assistant</span>
+              </button>
+              <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="appearance">
+                <span>Appearance &amp; Look</span>
+              </button>
+              <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="products">
+                <span>Products &amp; Screenshots</span>
+              </button>
+              <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="brand">
+                <span>Brand &amp; About</span>
+              </button>
+              <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="account">
+                <span>Account &amp; Publishing</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-pad">
+          <div class="container">
+            <div id="cmsGlobalToast" class="cms-toast" role="status" aria-live="polite" hidden></div>
+
+            <!-- TAB 1: GEMINI ASSISTANT -->
+            <div class="cms-panel" id="cmsPanel-gemini">
+              <div class="cms-two-col">
+                <div class="cms-card">
+                  <div class="mono-kicker">GEMINI CO-AUTHOR</div>
+                  <h2 class="serif-h2">Give Gemini rough notes — get a polished showcase.</h2>
+                  <p class="cms-hint">
+                    Paste rough notes, a README, your GitHub link, an AI Studio link, or attach screenshots. Gemini drafts the copy, highlights, and platform badges so you can publish in one click.
+                  </p>
+
+                  <div class="mode-switch-row" role="group" aria-label="Gemini mode">
+                    <button type="button" class="mode-chip" data-gemini-mode="new-app" aria-pressed="true">Add New App</button>
+                    <button type="button" class="mode-chip" data-gemini-mode="edit-site" aria-pressed="false">Edit Site or Look</button>
+                  </div>
+
+                  <div id="geminiNewAppBox">
+                    <div class="form-field">
+                      <label for="geminiRawNotes">App Notes, Feature Bullets, or README *</label>
+                      <textarea id="geminiRawNotes" rows="6" placeholder="Example: Built HabitLeaf — a calm daily habit tracker with streak freezes, Apple Watch widget, and offline PWA. Live on Web and coming soon to Apple App Store &amp; Android."></textarea>
                     </div>
-                    <strong>Your Gemini-authored preview appears here</strong>
-                    <p>Review the generated copy, platforms, highlights, and screenshots, tweak anything if you like, and click <em>Publish to Chee Loong Studios</em>.</p>
+
+                    <div class="form-grid-2">
+                      <div class="form-field">
+                        <label for="geminiLiveUrl">Live App / AI Studio URL (Optional)</label>
+                        <input type="url" id="geminiLiveUrl" placeholder="https://myapp.clappstudio.workers.dev" />
+                      </div>
+                      <div class="form-field">
+                        <label for="geminiGithubUrl">GitHub Repo URL (Optional)</label>
+                        <input type="url" id="geminiGithubUrl" placeholder="https://github.com/jdkeloth/MyNewApp" />
+                      </div>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="geminiShotUpload">Attach Screenshots (Optional)</label>
+                      <input type="file" id="geminiShotUpload" accept="image/*" multiple class="file-input" />
+                      <div id="geminiUploadedThumbs" class="upload-thumbs-row"></div>
+                    </div>
+
+                    <div class="quick-prompts-row">
+                      <span class="mono-micro">TRY SAMPLE:</span>
+                      <button type="button" class="mini-chip" id="fillSampleAppBtn">AussieTax Pro Sample</button>
+                      <button type="button" class="mini-chip" id="fillSampleApp2Btn">KrisFlyer Miles Tracker Sample</button>
+                    </div>
+
+                    <div class="cms-actions-row">
+                      <button type="button" class="btn btn-pine" id="runGeminiDraftBtn">
+                        <span>Draft with Gemini</span>
+                      </button>
+                      <button type="button" class="btn btn-ghost" id="clearGeminiDraftBtn">Clear</button>
+                    </div>
+                  </div>
+
+                  <div id="geminiEditSiteBox" hidden>
+                    <div class="form-field">
+                      <label for="geminiEditInstruction">Tell Gemini what to update *</label>
+                      <textarea id="geminiEditInstruction" rows="5" placeholder="Examples:&#10;• Update JustTaxLah! to v6.2 and mark Apple App Store as Live.&#10;• Switch the default theme to Obsidian dark mode with centered hero layout.&#10;• Add a new certification to my About page."></textarea>
+                    </div>
+
+                    <div class="quick-prompts-row">
+                      <span class="mono-micro">QUICK IDEAS:</span>
+                      <button type="button" class="mini-chip" data-edit-example="Update JustTaxLah! to v6.2 with faster offline speed and add 'Offline PWA' to its tech stack.">Update JustTaxLah!</button>
+                      <button type="button" class="mini-chip" data-edit-example="Switch the site to Obsidian dark mode with a centered hero layout.">Switch to Obsidian Look</button>
+                    </div>
+
+                    <div class="cms-actions-row">
+                      <button type="button" class="btn btn-pine" id="runGeminiEditBtn">
+                        <span>Prepare Update</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="geminiStatusBox" class="cms-status-note" hidden></div>
+                </div>
+
+                <div class="cms-card preview-card">
+                  <div class="mono-kicker">LIVE PREVIEW</div>
+                  <h2 class="serif-h2">Review &amp; Publish</h2>
+                  <div id="geminiPreviewSlot" class="gemini-preview-slot">
+                    <div class="preview-empty">
+                      <div class="preview-empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" width="44" height="44">
+                          <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="2.5" />
+                          <path d="M32 16l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12z" fill="#D8A25E" />
+                        </svg>
+                      </div>
+                      <strong>Your preview appears here</strong>
+                      <p>Review the generated copy, screenshots, and platforms, then click <em>Publish Live</em>.</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- CMS TAB 2: MANAGE PRODUCTS (MANUAL ADD / EDIT / REORDER / SCREENSHOTS) -->
-          <div class="cms-panel" id="cmsPanel-products" hidden>
-            <div class="cms-two-col products-cms-layout">
-              <div class="cms-card">
-                <div class="cms-card-header-inline">
-                  <div>
-                    <div class="mono-kicker">STUDIO CATALOG</div>
-                    <h2 class="serif-h2">Current Apps</h2>
+            <!-- TAB 2: APPEARANCE & LOOK CUSTOMIZER -->
+            <div class="cms-panel" id="cmsPanel-appearance" hidden>
+              <div class="cms-two-col">
+                <div class="cms-card">
+                  <div class="mono-kicker">BRAND PALETTE &amp; THEME</div>
+                  <h2 class="serif-h2">How You Want Your Site to Look</h2>
+                  <p class="cms-hint">Changes preview live immediately. Click <strong>Publish Appearance</strong> when you are happy with the look.</p>
+
+                  <div class="form-field">
+                    <label>One-Click Studio Presets</label>
+                    <div class="preset-grid" id="appearancePresetGrid">
+                      <button type="button" class="preset-card" data-preset="cl-classic">
+                        <span class="preset-dots"><i style="background:#143C32"></i><i style="background:#D8A25E"></i><i style="background:#F7F4EC"></i></span>
+                        <strong>CL Classic Pine</strong>
+                        <span>Alabaster + Pine + Brass</span>
+                      </button>
+                      <button type="button" class="preset-card" data-preset="midnight-obsidian">
+                        <span class="preset-dots"><i style="background:#081713"></i><i style="background:#E8BD5B"></i><i style="background:#34D399"></i></span>
+                        <strong>Midnight Obsidian</strong>
+                        <span>Deep Dark Pine + Gold</span>
+                      </button>
+                      <button type="button" class="preset-card" data-preset="botanical-sage">
+                        <span class="preset-dots"><i style="background:#22493A"></i><i style="background:#C8944A"></i><i style="background:#FAF8F3"></i></span>
+                        <strong>Botanical Sage</strong>
+                        <span>Warm Ivory + Soft Sage</span>
+                      </button>
+                      <button type="button" class="preset-card" data-preset="architectural-slate">
+                        <span class="preset-dots"><i style="background:#182B3A"></i><i style="background:#D8A25E"></i><i style="background:#F4F6F8"></i></span>
+                        <strong>Architectural Slate</strong>
+                        <span>Cool Mist + Navy Slate</span>
+                      </button>
+                    </div>
                   </div>
-                  <button type="button" class="btn btn-pine btn-sm" id="cmsNewBlankProductBtn">+ Blank App</button>
+
+                  <div class="form-grid-2" style="margin-top:16px;">
+                    <div class="form-field">
+                      <label for="appPineColor">Primary Brand Color</label>
+                      <div class="color-picker-row">
+                        <input type="color" id="appPineColor" value="#143C32" />
+                        <code id="appPineHex">#143C32</code>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="appGoldColor">Accent Brass / Gold</label>
+                      <div class="color-picker-row">
+                        <input type="color" id="appGoldColor" value="#D8A25E" />
+                        <code id="appGoldHex">#D8A25E</code>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="appBgColor">Daylight Page Surface</label>
+                      <div class="color-picker-row">
+                        <input type="color" id="appBgColor" value="#F7F4EC" />
+                        <code id="appBgHex">#F7F4EC</code>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="appSparkColor">Live Status Spark</label>
+                      <div class="color-picker-row">
+                        <input type="color" id="appSparkColor" value="#34D399" />
+                        <code id="appSparkHex">#34D399</code>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div id="cmsProductsList" class="cms-products-list"></div>
-              </div>
 
-              <div class="cms-card" id="cmsProductEditorCard">
-                <div class="mono-kicker">PRODUCT EDITOR</div>
-                <h2 class="serif-h2" id="cmsEditorHeading">Select an app to edit</h2>
-                <form id="cmsProductForm" class="cms-form" hidden>
-                  <input type="hidden" id="editProdId" />
+                <div class="cms-card">
+                  <div class="mono-kicker">LAYOUT, TYPOGRAPHY &amp; SECTIONS</div>
+                  <h2 class="serif-h2">Layout &amp; Visibility</h2>
+
+                  <form id="appearanceForm" class="cms-form">
+                    <div class="form-field">
+                      <label for="appDefaultTheme">Default Visitor Mode</label>
+                      <select id="appDefaultTheme" class="studio-select">
+                        <option value="alabaster">Daylight Alabaster (Light)</option>
+                        <option value="obsidian">Studio Obsidian Pine (Dark)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="appFontStyle">Typography Style</label>
+                      <select id="appFontStyle" class="studio-select">
+                        <option value="editorial">Editorial Serif + Sans (Squarespace Adri)</option>
+                        <option value="modern">Modern Geometric Sans (Clean App Studio)</option>
+                        <option value="architectural">Architectural Editorial + Mono Accents (Syncra)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="appHeroLayout">Homepage Hero Layout</label>
+                      <select id="appHeroLayout" class="studio-select">
+                        <option value="split">50/50 Editorial Split (Text Left, Showcase Right)</option>
+                        <option value="reverse">Reversed Split (Showcase Left, Text Right)</option>
+                        <option value="centered">Centered Editorial Banner</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="appCornerStyle">Card &amp; Frame Corners</label>
+                      <select id="appCornerStyle" class="studio-select">
+                        <option value="soft">Soft Editorial Rounded</option>
+                        <option value="gallery">Classic Gallery Medium</option>
+                        <option value="sharp">Crisp Architectural Square</option>
+                      </select>
+                    </div>
+
+                    <div class="toggle-stack">
+                      <label class="toggle-row">
+                        <input type="checkbox" id="appShowIndexBand" checked />
+                        <span>Show Dark Architectural Product Index Band</span>
+                      </label>
+                      <label class="toggle-row">
+                        <input type="checkbox" id="appShowPillars" checked />
+                        <span>Show Studio Craft Pillars Section</span>
+                      </label>
+                      <label class="toggle-row">
+                        <input type="checkbox" id="appShowCreatorTeaser" checked />
+                        <span>Show Creator Spotlight Section on Home</span>
+                      </label>
+                      <label class="toggle-row">
+                        <input type="checkbox" id="appAllowThemeToggle" checked />
+                        <span>Allow Visitors to Toggle Light / Dark Mode</span>
+                      </label>
+                    </div>
+
+                    <div class="cms-actions-row">
+                      <button type="submit" class="btn btn-pine">Publish Appearance Live</button>
+                      <button type="button" class="btn btn-ghost btn-sm" id="resetAppearanceBtn">Reset to CL Classic</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: MANAGE PRODUCTS -->
+            <div class="cms-panel" id="cmsPanel-products" hidden>
+              <div class="cms-two-col products-cms-layout">
+                <div class="cms-card">
+                  <div class="cms-card-header-inline">
+                    <div>
+                      <div class="mono-kicker">STUDIO CATALOG</div>
+                      <h2 class="serif-h2">Your Apps</h2>
+                    </div>
+                    <button type="button" class="btn btn-pine btn-sm" id="cmsNewBlankProductBtn">+ Blank App</button>
+                  </div>
+                  <div id="cmsProductsList" class="cms-products-list"></div>
+                </div>
+
+                <div class="cms-card" id="cmsProductEditorCard">
+                  <div class="mono-kicker">PRODUCT EDITOR</div>
+                  <h2 class="serif-h2" id="cmsEditorHeading">Select an app to edit</h2>
+                  <form id="cmsProductForm" class="cms-form" hidden>
+                    <input type="hidden" id="editProdId" />
+                    <div class="form-grid-2">
+                      <div class="form-field">
+                        <label for="editProdName">App Name *</label>
+                        <input type="text" id="editProdName" required />
+                      </div>
+                      <div class="form-field">
+                        <label for="editProdVersion">Version</label>
+                        <input type="text" id="editProdVersion" placeholder="v1.0" />
+                      </div>
+                    </div>
+                    <div class="form-grid-2">
+                      <div class="form-field">
+                        <label for="editProdSubtitle">Subtitle</label>
+                        <input type="text" id="editProdSubtitle" />
+                      </div>
+                      <div class="form-field">
+                        <label for="editProdCategory">Category</label>
+                        <input type="text" id="editProdCategory" placeholder="Personal Finance &amp; Tax" />
+                      </div>
+                    </div>
+                    <div class="form-grid-2">
+                      <div class="form-field">
+                        <label for="editProdStatus">Status Line</label>
+                        <input type="text" id="editProdStatus" placeholder="Live on WebApp · Apple &amp; Android Ready" />
+                      </div>
+                      <div class="form-field">
+                        <label for="editProdAccent">Accent Color</label>
+                        <input type="color" id="editProdAccent" value="#143C32" />
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdTagline">Tagline</label>
+                      <input type="text" id="editProdTagline" />
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdSummary">Short Summary</label>
+                      <textarea id="editProdSummary" rows="3"></textarea>
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdDescription">Full Platform Description</label>
+                      <textarea id="editProdDescription" rows="4"></textarea>
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdHighlights">Key Highlights (one per line)</label>
+                      <textarea id="editProdHighlights" rows="5"></textarea>
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdPlatforms">Where It's Available (Platform Name | Status | Detail | URL)</label>
+                      <textarea id="editProdPlatforms" rows="5"></textarea>
+                    </div>
+                    <div class="form-grid-3">
+                      <div class="form-field">
+                        <label for="editProdLiveUrl">Live Web URL</label>
+                        <input type="url" id="editProdLiveUrl" />
+                      </div>
+                      <div class="form-field">
+                        <label for="editProdAiStudioUrl">AI Studio URL</label>
+                        <input type="url" id="editProdAiStudioUrl" />
+                      </div>
+                      <div class="form-field">
+                        <label for="editProdGithubUrl">GitHub Repo URL</label>
+                        <input type="url" id="editProdGithubUrl" />
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdTechStack">Tech Stack (comma-separated)</label>
+                      <input type="text" id="editProdTechStack" />
+                    </div>
+                    <div class="form-field">
+                      <label>Screenshots</label>
+                      <div id="editProdShotsList" class="edit-shots-list"></div>
+                      <input type="file" id="editProdAddShotInput" accept="image/*" class="file-input" />
+                    </div>
+                    <div class="cms-actions-row">
+                      <button type="submit" class="btn btn-pine">Save Product Changes</button>
+                      <button type="button" class="btn btn-danger-ghost" id="deleteProdBtn">Delete Product</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: BRAND & CREATOR ABOUT EDITOR -->
+            <div class="cms-panel" id="cmsPanel-brand" hidden>
+              <div class="cms-card">
+                <div class="mono-kicker">STUDIO IDENTITY &amp; CREATOR PROFILE</div>
+                <h2 class="serif-h2">Edit Brand Copy &amp; About Page</h2>
+                <form id="cmsBrandForm" class="cms-form">
                   <div class="form-grid-2">
                     <div class="form-field">
-                      <label for="editProdName">App Name *</label>
-                      <input type="text" id="editProdName" required />
+                      <label for="brandStudioName">Studio Display Name</label>
+                      <input type="text" id="brandStudioName" />
                     </div>
                     <div class="form-field">
-                      <label for="editProdVersion">Version</label>
-                      <input type="text" id="editProdVersion" placeholder="v1.0" />
+                      <label for="brandFullName">Full Studio Title</label>
+                      <input type="text" id="brandFullName" />
                     </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="brandHeroHeadline">Hero Headline</label>
+                    <input type="text" id="brandHeroHeadline" />
+                  </div>
+                  <div class="form-field">
+                    <label for="brandHeroSubheadline">Hero Subheadline</label>
+                    <textarea id="brandHeroSubheadline" rows="3"></textarea>
+                  </div>
+                  <hr class="cms-divider" />
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="creatorNameInput">Creator Full Name</label>
+                      <input type="text" id="creatorNameInput" />
+                    </div>
+                    <div class="form-field">
+                      <label for="creatorSubtitleInput">Creator Role Subtitle</label>
+                      <input type="text" id="creatorSubtitleInput" />
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="creatorBioInput">Creator Bio</label>
+                    <textarea id="creatorBioInput" rows="4"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="creatorPhilosophyInput">Creator Philosophy / Quote</label>
+                    <textarea id="creatorPhilosophyInput" rows="3"></textarea>
                   </div>
                   <div class="form-grid-2">
                     <div class="form-field">
-                      <label for="editProdSubtitle">Subtitle</label>
-                      <input type="text" id="editProdSubtitle" />
+                      <label for="creatorGithubInput">GitHub Profile URL</label>
+                      <input type="url" id="creatorGithubInput" />
                     </div>
                     <div class="form-field">
-                      <label for="editProdCategory">Category</label>
-                      <input type="text" id="editProdCategory" placeholder="Personal Finance &amp; Tax" />
-                    </div>
-                  </div>
-                  <div class="form-grid-2">
-                    <div class="form-field">
-                      <label for="editProdStatus">Status Line</label>
-                      <input type="text" id="editProdStatus" placeholder="Live on WebApp · Apple &amp; Android Ready" />
+                      <label for="creatorLinkedinInput">LinkedIn URL</label>
+                      <input type="url" id="creatorLinkedinInput" />
                     </div>
                     <div class="form-field">
-                      <label for="editProdAccent">Accent Color</label>
-                      <input type="color" id="editProdAccent" value="#143C32" />
-                    </div>
-                  </div>
-                  <div class="form-field">
-                    <label for="editProdTagline">Tagline</label>
-                    <input type="text" id="editProdTagline" />
-                  </div>
-                  <div class="form-field">
-                    <label for="editProdSummary">Short Summary</label>
-                    <textarea id="editProdSummary" rows="3"></textarea>
-                  </div>
-                  <div class="form-field">
-                    <label for="editProdDescription">Full Platform Description</label>
-                    <textarea id="editProdDescription" rows="4"></textarea>
-                  </div>
-                  <div class="form-field">
-                    <label for="editProdHighlights">Key Highlights (one per line)</label>
-                    <textarea id="editProdHighlights" rows="5"></textarea>
-                  </div>
-                  <div class="form-field">
-                    <label for="editProdPlatforms">Where It's Available (format per line: Platform Name | Status | Detail | URL)</label>
-                    <textarea id="editProdPlatforms" rows="5"></textarea>
-                  </div>
-                  <div class="form-grid-3">
-                    <div class="form-field">
-                      <label for="editProdLiveUrl">Live Web URL</label>
-                      <input type="url" id="editProdLiveUrl" />
+                      <label for="creatorPortfolioInput">Personal Portfolio URL</label>
+                      <input type="url" id="creatorPortfolioInput" />
                     </div>
                     <div class="form-field">
-                      <label for="editProdAiStudioUrl">AI Studio URL</label>
-                      <input type="url" id="editProdAiStudioUrl" />
+                      <label for="creatorEmailInput">Contact Email</label>
+                      <input type="email" id="creatorEmailInput" />
                     </div>
-                    <div class="form-field">
-                      <label for="editProdGithubUrl">GitHub Repo URL</label>
-                      <input type="url" id="editProdGithubUrl" />
-                    </div>
-                  </div>
-                  <div class="form-field">
-                    <label for="editProdTechStack">Tech Stack (comma-separated)</label>
-                    <input type="text" id="editProdTechStack" />
-                  </div>
-                  <div class="form-field">
-                    <label>Screenshots</label>
-                    <div id="editProdShotsList" class="edit-shots-list"></div>
-                    <input type="file" id="editProdAddShotInput" accept="image/*" class="file-input" />
                   </div>
                   <div class="cms-actions-row">
-                    <button type="submit" class="btn btn-pine">Save Product Changes</button>
-                    <button type="button" class="btn btn-danger-ghost" id="deleteProdBtn">Delete Product</button>
+                    <button type="submit" class="btn btn-pine">Save Brand &amp; About Changes</button>
                   </div>
                 </form>
               </div>
             </div>
-          </div>
 
-          <!-- CMS TAB 3: BRAND & CREATOR ABOUT EDITOR -->
-          <div class="cms-panel" id="cmsPanel-brand" hidden>
-            <div class="cms-card">
-              <div class="mono-kicker">STUDIO IDENTITY &amp; CREATOR PROFILE</div>
-              <h2 class="serif-h2">Edit Brand Copy &amp; About Page</h2>
-              <form id="cmsBrandForm" class="cms-form">
-                <div class="form-grid-2">
-                  <div class="form-field">
-                    <label for="brandStudioName">Studio Display Name</label>
-                    <input type="text" id="brandStudioName" />
-                  </div>
-                  <div class="form-field">
-                    <label for="brandFullName">Full Legal / Studio Title</label>
-                    <input type="text" id="brandFullName" />
-                  </div>
-                </div>
-                <div class="form-field">
-                  <label for="brandHeroHeadline">Hero Headline</label>
-                  <input type="text" id="brandHeroHeadline" />
-                </div>
-                <div class="form-field">
-                  <label for="brandHeroSubheadline">Hero Subheadline</label>
-                  <textarea id="brandHeroSubheadline" rows="3"></textarea>
-                </div>
-                <hr class="cms-divider" />
-                <div class="form-grid-2">
-                  <div class="form-field">
-                    <label for="creatorNameInput">Creator Full Name</label>
-                    <input type="text" id="creatorNameInput" />
-                  </div>
-                  <div class="form-field">
-                    <label for="creatorSubtitleInput">Creator Role Subtitle</label>
-                    <input type="text" id="creatorSubtitleInput" />
-                  </div>
-                </div>
-                <div class="form-field">
-                  <label for="creatorBioInput">Creator Bio</label>
-                  <textarea id="creatorBioInput" rows="4"></textarea>
-                </div>
-                <div class="form-field">
-                  <label for="creatorPhilosophyInput">Creator Philosophy / Quote</label>
-                  <textarea id="creatorPhilosophyInput" rows="3"></textarea>
-                </div>
-                <div class="form-grid-2">
-                  <div class="form-field">
-                    <label for="creatorGithubInput">GitHub Profile URL</label>
-                    <input type="url" id="creatorGithubInput" />
-                  </div>
-                  <div class="form-field">
-                    <label for="creatorLinkedinInput">LinkedIn URL</label>
-                    <input type="url" id="creatorLinkedinInput" />
-                  </div>
-                  <div class="form-field">
-                    <label for="creatorPortfolioInput">Personal Portfolio URL</label>
-                    <input type="url" id="creatorPortfolioInput" />
-                  </div>
-                  <div class="form-field">
-                    <label for="creatorEmailInput">Contact Email</label>
-                    <input type="email" id="creatorEmailInput" />
-                  </div>
-                </div>
-                <div class="cms-actions-row">
-                  <button type="submit" class="btn btn-pine">Save Brand &amp; About Changes</button>
-                </div>
-              </form>
-            </div>
-          </div>
+            <!-- TAB 5: ACCOUNT, SECURITY & PUBLISHING -->
+            <div class="cms-panel" id="cmsPanel-account" hidden>
+              <div class="cms-two-col">
+                <div class="cms-card">
+                  <div class="mono-kicker">CREATOR SECURITY</div>
+                  <h2 class="serif-h2">Passkeys &amp; Passcode</h2>
+                  <p class="cms-hint">Register Touch ID, Face ID, or Apple iCloud Keychain for instant one-tap sign-in on your devices.</p>
 
-          <!-- CMS TAB 4: GITHUB SYNC, EXPORT & GEMINI SETTINGS -->
-          <div class="cms-panel" id="cmsPanel-sync" hidden>
-            <div class="cms-two-col">
-              <div class="cms-card">
-                <div class="mono-kicker">GEMINI API ENGINE</div>
-                <h2 class="serif-h2">Gemini Co-Author Settings</h2>
-                <p class="cms-hint" id="geminiEngineStatusLine">Checking server Gemini configuration...</p>
-                <div class="form-field">
-                  <label for="byokGeminiKey">Optional Browser Session Gemini API Key (for GitHub Pages / Static Mode)</label>
-                  <input type="password" id="byokGeminiKey" placeholder="AIza... (stored in sessionStorage only — never committed)" autocomplete="off" />
-                </div>
-                <div class="cms-actions-row">
-                  <button type="button" class="btn btn-pine btn-sm" id="saveByokKeyBtn">Save Session Key</button>
-                  <button type="button" class="btn btn-ghost btn-sm" id="clearByokKeyBtn">Clear Key</button>
+                  <div class="form-field">
+                    <label for="passkeyLabelInput">Passkey Device Name</label>
+                    <input type="text" id="passkeyLabelInput" placeholder="e.g. MacBook Touch ID / iPhone Face ID" />
+                  </div>
+                  <div class="cms-actions-row" style="margin-bottom:16px;">
+                    <button type="button" class="btn btn-pine btn-sm" id="registerPasskeyBtn">+ Register Touch ID / Passkey</button>
+                  </div>
+                  <div id="registeredPasskeysList" class="passkeys-list"></div>
+
+                  <hr class="cms-divider" />
+                  <h3 class="serif-h3">Change Creator Passcode</h3>
+                  <form id="changePasscodeForm" class="cms-form">
+                    <div class="form-field">
+                      <label for="currentPasscodeInput">Current Passcode</label>
+                      <input type="password" id="currentPasscodeInput" autocomplete="current-password" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="newPasscodeInput">New Passcode (min. 8 characters)</label>
+                      <input type="password" id="newPasscodeInput" autocomplete="new-password" minlength="8" required />
+                    </div>
+                    <button type="submit" class="btn btn-brass-outline btn-sm">Update Passcode</button>
+                  </form>
                 </div>
 
-                <hr class="cms-divider" />
-                <div class="mono-kicker">DATA PORTABILITY</div>
-                <h3 class="serif-h3">Export / Import Studio JSON</h3>
-                <p class="cms-hint">All products, screenshots, and creator details live in <code>public/data/studio-content.json</code>.</p>
-                <div class="cms-actions-row">
-                  <button type="button" class="btn btn-brass-outline btn-sm" id="exportJsonBtn">Download studio-content.json</button>
-                  <label class="btn btn-ghost btn-sm" for="importJsonInput">Import JSON</label>
-                  <input type="file" id="importJsonInput" accept="application/json" hidden />
-                  <button type="button" class="btn btn-danger-ghost btn-sm" id="resetDefaultDataBtn">Reset Defaults</button>
-                </div>
-              </div>
+                <div class="cms-card">
+                  <div class="mono-kicker">GEMINI KEY &amp; GITHUB SYNC</div>
+                  <h2 class="serif-h2">Personal Gemini Key (Optional)</h2>
+                  <p class="cms-hint" id="geminiKeyStatusText">
+                    Optionally connect your Google AI Studio API key (stored privately on your server) for enhanced Gemini writing and screenshot inspection.
+                  </p>
+                  <div class="form-field">
+                    <label for="serverGeminiKeyInput">Google AI Studio API Key</label>
+                    <input type="password" id="serverGeminiKeyInput" placeholder="AIza..." autocomplete="off" />
+                  </div>
+                  <div class="cms-actions-row">
+                    <button type="button" class="btn btn-pine btn-sm" id="saveServerGeminiKeyBtn">Save Key Privately</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="clearServerGeminiKeyBtn" hidden>Remove Key</button>
+                  </div>
 
-              <div class="cms-card">
-                <div class="mono-kicker">GITHUB DIRECT PUBLISH</div>
-                <h2 class="serif-h2">Push Content to GitHub</h2>
-                <p class="cms-hint">
-                  When running locally via <code>npm start</code>, saving automatically updates <code>public/data/studio-content.json</code> on disk. From anywhere online, you can also commit directly to your GitHub repo using a fine-grained GitHub token (contents write access).
-                </p>
-                <div class="form-field">
-                  <label for="ghRepoInput">GitHub Repository (owner/repo)</label>
-                  <input type="text" id="ghRepoInput" value="jdkeloth/CheeLoongStudios" />
+                  <hr class="cms-divider" />
+                  <h3 class="serif-h3">Backup &amp; GitHub Sync</h3>
+                  <div class="cms-actions-row" style="margin-bottom:18px;">
+                    <button type="button" class="btn btn-brass-outline btn-sm" id="exportJsonBtn">Download Backup JSON</button>
+                    <label class="btn btn-ghost btn-sm" for="importJsonInput">Restore JSON</label>
+                    <input type="file" id="importJsonInput" accept="application/json" hidden />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="ghRepoInput">GitHub Repository</label>
+                    <input type="text" id="ghRepoInput" value="jdkeloth/CheeLoongStudios" />
+                  </div>
+                  <div class="form-field">
+                    <label for="ghTokenInput">GitHub Personal Access Token (Optional)</label>
+                    <input type="password" id="ghTokenInput" placeholder="github_pat_..." autocomplete="off" />
+                  </div>
+                  <div class="cms-actions-row">
+                    <button type="button" class="btn btn-pine btn-sm" id="pushGithubBtn">Sync Content to GitHub</button>
+                  </div>
+                  <div id="ghSyncStatus" class="cms-status-note" hidden></div>
                 </div>
-                <div class="form-field">
-                  <label for="ghBranchInput">Branch</label>
-                  <input type="text" id="ghBranchInput" value="main" />
-                </div>
-                <div class="form-field">
-                  <label for="ghTokenInput">GitHub Personal Access Token (Session Only)</label>
-                  <input type="password" id="ghTokenInput" placeholder="github_pat_..." autocomplete="off" />
-                </div>
-                <div class="form-field">
-                  <label for="ghCommitMsgInput">Commit Message</label>
-                  <input type="text" id="ghCommitMsgInput" value="chore(studio): update Chee Loong Studios catalog via Studio CMS" />
-                </div>
-                <div class="cms-actions-row">
-                  <button type="button" class="btn btn-pine btn-sm" id="pushGithubBtn">Commit studio-content.json to GitHub</button>
-                </div>
-                <div id="ghSyncStatus" class="cms-status-note" hidden></div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -802,7 +1009,6 @@
             <li><a href="/products" data-route="products">All Products</a></li>
             <li><a href="/platforms" data-route="platforms">Platform Matrix</a></li>
             <li><a href="/about" data-route="about">About &amp; Creator</a></li>
-            <li><a href="/studio" data-route="studio">Studio CMS (Gemini)</a></li>
           </ul>
         </div>
 
@@ -810,7 +1016,7 @@
           <h3 class="mono-kicker brass-text">CONNECT</h3>
           <ul>
             <li><a href="https://github.com/jdkeloth" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
-            <li><a href="https://justynkeloth.online" target="_blank" rel="noopener noreferrer">Portfolio Site &#8599;</a></li>
+            <li><a href="https://justyn-portfolio.clappstudio.workers.dev" target="_blank" rel="noopener noreferrer">Portfolio Site &#8599;</a></li>
             <li><a href="https://www.linkedin.com/in/keloth-chee-loong-justyn-dylan-aa5105180" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></li>
             <li><a href="https://justynkeloth.wordpress.com" target="_blank" rel="noopener noreferrer">WordPress &#8599;</a></li>
             <li><a href="mailto:jdkeloth@gmail.com">jdkeloth@gmail.com</a></li>
@@ -829,9 +1035,7 @@
           <span>&copy; <span id="footerYear">2026</span> <strong>CL App Studios</strong> (Chee Loong App Studios)</span>
         </div>
         <div class="footer-bottom-meta">
-          <span>Adri &times; Syncra Editorial System</span>
-          <span aria-hidden="true">&middot;</span>
-          <a href="/studio" data-route="studio">Creator Studio CMS</a>
+          <a href="/studio" data-route="studio" id="footerCreatorAuthLink">Creator Sign In</a>
         </div>
       </div>
     </div>

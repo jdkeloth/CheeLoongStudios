@@ -1756,6 +1756,226 @@ html[data-theme="obsidian"] .mode-chip[aria-pressed="true"] {
 }
 
 /* ============================================================================
+   DYNAMIC APPEARANCE ENGINE (Typography, Hero Layouts, Corners)
+   ============================================================================ */
+html[data-font-style="modern"] {
+  --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html[data-font-style="modern"] .display-title,
+html[data-font-style="modern"] .serif-h2,
+html[data-font-style="modern"] .brand-name {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+html[data-font-style="architectural"] .display-title {
+  letter-spacing: -0.04em;
+  font-weight: 300;
+}
+html[data-font-style="architectural"] .primary-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+html[data-corner-style="sharp"] {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 6px;
+}
+
+html[data-corner-style="gallery"] {
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+}
+
+html[data-hero-layout="centered"] .hero-grid {
+  grid-template-columns: 1fr;
+  max-width: 880px;
+  margin-inline: auto;
+  text-align: center;
+}
+html[data-hero-layout="centered"] .hero-lead {
+  margin-inline: auto;
+}
+html[data-hero-layout="centered"] .kicker-row,
+html[data-hero-layout="centered"] .hero-cta-row,
+html[data-hero-layout="centered"] .hero-footnote {
+  justify-content: center;
+}
+
+html[data-hero-layout="reverse"] .hero-copy { order: 2; }
+html[data-hero-layout="reverse"] .hero-stage-col { order: 1; }
+
+/* Ensure custom primary Pine & Gold vars also drive buttons cleanly */
+.btn-pine {
+  background: var(--pine);
+  border-color: var(--pine);
+}
+.btn-pine:hover {
+  background: var(--pine-deep);
+  border-color: var(--pine-deep);
+}
+html[data-theme="obsidian"] .btn-pine {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0A251E;
+}
+.btn-brass {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ============================================================================
+   CREATOR SIGN-IN GATE & APPEARANCE CONTROLS
+   ============================================================================ */
+.auth-gate-section {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+.auth-gate-wrap {
+  max-width: 480px;
+}
+.auth-gate-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 40px);
+  box-shadow: var(--shadow-soft);
+}
+.auth-gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.auth-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+}
+.auth-or-divider::before,
+.auth-or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.auth-gate-footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.preset-card {
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.16s ease, transform 0.14s ease;
+}
+.preset-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+.preset-card.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(216, 162, 94, 0.22);
+}
+.preset-card strong { font-size: 0.88rem; }
+.preset-card span { font-size: 0.76rem; color: var(--ink-muted); }
+.preset-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.preset-dots i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: inline-block;
+}
+
+.color-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.color-picker-row code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.studio-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.toggle-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.toggle-row input { width: 17px; height: 17px; accent-color: var(--pine); cursor: pointer; }
+
+.passkeys-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.passkey-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.passkey-item strong { display: block; font-size: 0.88rem; }
+.passkey-item span { font-size: 0.76rem; color: var(--ink-muted); }
+
+/* ============================================================================
    RESPONSIVE BREAKPOINTS
    ============================================================================ */
 @media (max-width: 980px) {

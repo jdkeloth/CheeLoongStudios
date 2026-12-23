@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "lint": "node --check server.mjs && node --check src/gemini-studio.mjs && node --check src/worker.mjs && node --check public/app.js && node --check scripts/build_cloudflare.mjs",
+    "lint": "node --check server.mjs && node --check src/gemini-studio.mjs && node --check src/studio-auth.mjs && node --check src/worker.mjs && node --check public/app.js && node --check scripts/build_cloudflare.mjs",
     "test": "node --test tests/studio.test.mjs",
     "build": "node scripts/build_cloudflare.mjs",
     "validate": "npm run lint && npm test && npm run build",

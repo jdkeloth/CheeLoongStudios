@@ -1,6 +1,21 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-23T18:30:00+08:00",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-23T18:55:00+08:00",
+  "appearance": {
+    "preset": "cl-classic",
+    "defaultTheme": "alabaster",
+    "pineColor": "#143C32",
+    "goldColor": "#D8A25E",
+    "bgColor": "#F7F4EC",
+    "sparkColor": "#34D399",
+    "fontStyle": "editorial",
+    "heroLayout": "split",
+    "cornerStyle": "soft",
+    "showIndexBand": true,
+    "showPillars": true,
+    "showCreatorTeaser": true,
+    "allowVisitorThemeToggle": true
+  },
   "studio": {
     "name": "Chee Loong Studios",
     "fullName": "Chee Loong App Studios",
@@ -41,7 +56,7 @@
       }
     ],
     "githubUrl": "https://github.com/jdkeloth",
-    "portfolioUrl": "https://justynkeloth.online",
+    "portfolioUrl": "https://justyn-portfolio.clappstudio.workers.dev",
     "contactEmail": "jdkeloth@gmail.com"
   },
   "products": [
@@ -273,7 +288,7 @@
     "socials": {
       "github": "https://github.com/jdkeloth",
       "linkedin": "https://www.linkedin.com/in/keloth-chee-loong-justyn-dylan-aa5105180",
-      "portfolio": "https://justynkeloth.online",
+      "portfolio": "https://justyn-portfolio.clappstudio.workers.dev",
       "wordpress": "https://justynkeloth.wordpress.com",
       "email": "jdkeloth@gmail.com"
     }

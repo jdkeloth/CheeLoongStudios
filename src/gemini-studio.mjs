@@ -129,12 +129,51 @@ export function sanitizeProduct(raw, indexNum = 1) {
   };
 }
 
+export const DEFAULT_APPEARANCE = {
+  preset: "cl-classic",
+  defaultTheme: "alabaster",
+  pineColor: "#143C32",
+  goldColor: "#D8A25E",
+  bgColor: "#F7F4EC",
+  sparkColor: "#34D399",
+  fontStyle: "editorial",
+  heroLayout: "split",
+  cornerStyle: "soft",
+  showIndexBand: true,
+  showPillars: true,
+  showCreatorTeaser: true,
+  allowVisitorThemeToggle: true
+};
+
+export function sanitizeAppearance(raw, fallback = DEFAULT_APPEARANCE) {
+  const base = { ...DEFAULT_APPEARANCE, ...(fallback || {}) };
+  const input = raw && typeof raw === "object" ? raw : {};
+  const pick = (val, allowed, def) => (allowed.includes(val) ? val : def);
+
+  return {
+    preset: cleanText(input.preset || base.preset, 40) || "cl-classic",
+    defaultTheme: pick(input.defaultTheme, ["alabaster", "obsidian"], base.defaultTheme),
+    pineColor: normalizeHexColor(input.pineColor, base.pineColor),
+    goldColor: normalizeHexColor(input.goldColor, base.goldColor),
+    bgColor: normalizeHexColor(input.bgColor, base.bgColor),
+    sparkColor: normalizeHexColor(input.sparkColor, base.sparkColor),
+    fontStyle: pick(input.fontStyle, ["editorial", "modern", "architectural"], base.fontStyle),
+    heroLayout: pick(input.heroLayout, ["split", "centered", "reverse"], base.heroLayout),
+    cornerStyle: pick(input.cornerStyle, ["soft", "sharp", "gallery"], base.cornerStyle),
+    showIndexBand: typeof input.showIndexBand === "boolean" ? input.showIndexBand : base.showIndexBand,
+    showPillars: typeof input.showPillars === "boolean" ? input.showPillars : base.showPillars,
+    showCreatorTeaser: typeof input.showCreatorTeaser === "boolean" ? input.showCreatorTeaser : base.showCreatorTeaser,
+    allowVisitorThemeToggle: typeof input.allowVisitorThemeToggle === "boolean" ? input.allowVisitorThemeToggle : base.allowVisitorThemeToggle
+  };
+}
+
 export function normalizeStudioContent(raw, fallbackContent) {
   const base = fallbackContent && typeof fallbackContent === "object" ? fallbackContent : {};
   const input = raw && typeof raw === "object" ? raw : {};
 
   const studioIn = { ...(base.studio || {}), ...(input.studio || {}) };
   const creatorIn = { ...(base.creator || {}), ...(input.creator || {}) };
+  const appearance = sanitizeAppearance(input.appearance, base.appearance || DEFAULT_APPEARANCE);
   const rawProducts = Array.isArray(input.products) && input.products.length
     ? input.products
     : Array.isArray(base.products)
@@ -144,8 +183,9 @@ export function normalizeStudioContent(raw, fallbackContent) {
   const products = rawProducts.map((p, idx) => sanitizeProduct(p, idx + 1));
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     updatedAt: new Date().toISOString(),
+    appearance,
     studio: {
       ...studioIn,
       name: cleanText(studioIn.name, 80) || "Chee Loong Studios",
@@ -156,7 +196,7 @@ export function normalizeStudioContent(raw, fallbackContent) {
       heroHeadline: cleanText(studioIn.heroHeadline, 180),
       heroSubheadline: cleanText(studioIn.heroSubheadline, 520),
       githubUrl: safeUrl(studioIn.githubUrl) || "https://github.com/jdkeloth",
-      portfolioUrl: safeUrl(studioIn.portfolioUrl) || "https://justynkeloth.online",
+      portfolioUrl: safeUrl(studioIn.portfolioUrl) || "https://justyn-portfolio.clappstudio.workers.dev",
       contactEmail: cleanText(studioIn.contactEmail, 120) || "jdkeloth@gmail.com"
     },
     products,
@@ -235,6 +275,18 @@ const SITE_EDIT_SCHEMA = {
   type: "object",
   properties: {
     changeSummary: { type: "string", description: "Concise 1-2 sentence summary of what was updated" },
+    appearanceUpdates: {
+      type: "object",
+      properties: {
+        defaultTheme: { type: "string", description: "alabaster or obsidian" },
+        pineColor: { type: "string" },
+        goldColor: { type: "string" },
+        bgColor: { type: "string" },
+        fontStyle: { type: "string", description: "editorial, modern, or architectural" },
+        heroLayout: { type: "string", description: "split, centered, or reverse" },
+        cornerStyle: { type: "string", description: "soft, sharp, or gallery" }
+      }
+    },
     studioUpdates: {
       type: "object",
       properties: {
@@ -483,7 +535,6 @@ export async function draftNewProductWithGemini({
     const product = draftProductLocally({ rawNotes: cleanNotes, liveUrl, githubUrl, screenshots, existingCount });
     return {
       ok: true,
-      engine: "Smart Local Structurer (Set GEMINI_API_KEY for live Gemini Helium AI)",
       usedGemini: false,
       product
     };
@@ -543,15 +594,13 @@ export async function draftNewProductWithGemini({
 
     return {
       ok: true,
-      engine: `Google Gemini (${GEMINI_STUDIO_MODEL})`,
       usedGemini: true,
       product
     };
-  } catch (err) {
+  } catch {
     const product = draftProductLocally({ rawNotes: cleanNotes, liveUrl, githubUrl, screenshots, existingCount });
     return {
       ok: true,
-      engine: `Smart Local Fallback (Gemini error: ${cleanText(err?.message, 120)})`,
       usedGemini: false,
       product
     };
@@ -560,6 +609,10 @@ export async function draftNewProductWithGemini({
 
 export function applyPatchToStudioContent(currentData, patch) {
   const next = JSON.parse(JSON.stringify(currentData));
+
+  if (patch?.appearanceUpdates && typeof patch.appearanceUpdates === "object") {
+    next.appearance = sanitizeAppearance({ ...(next.appearance || {}), ...patch.appearanceUpdates }, next.appearance);
+  }
 
   if (patch?.studioUpdates && typeof patch.studioUpdates === "object") {
     const s = patch.studioUpdates;
@@ -622,27 +675,34 @@ export async function planSiteEditWithGemini({ instruction, currentData, apiKey 
 
   const effectiveKey = String(apiKey || "").trim();
   if (!effectiveKey && !sdkClient) {
-    // Lightweight local keyword matcher so the feature remains helpful even without a key
     const lower = cleanInstr.toLowerCase();
     const matchedProd = (currentData.products || []).find((p) => lower.includes(p.id) || lower.includes(p.name.toLowerCase().replace(/!/g, "")));
-    const patch = { changeSummary: "Prepared a local draft update from your instruction." };
+    const patch = { changeSummary: "Prepared a draft update from your instruction." };
 
-    if (matchedProd) {
+    if (/dark|obsidian|midnight/.test(lower) || /centered hero|center hero/.test(lower) || /modern sans|sharp corner/.test(lower)) {
+      const appUpd = {};
+      if (/dark|obsidian|midnight/.test(lower)) appUpd.defaultTheme = "obsidian";
+      if (/light|alabaster/.test(lower)) appUpd.defaultTheme = "alabaster";
+      if (/centered hero|center hero/.test(lower)) appUpd.heroLayout = "centered";
+      if (/modern sans/.test(lower)) appUpd.fontStyle = "modern";
+      if (/sharp/.test(lower)) appUpd.cornerStyle = "sharp";
+      patch.appearanceUpdates = appUpd;
+      patch.changeSummary = "Prepared visual appearance changes matching your request.";
+    } else if (matchedProd) {
       const verMatch = cleanInstr.match(/v\d+\.\d+(?:\.\d+)?/i);
       const upd = { id: matchedProd.id };
       if (verMatch) upd.version = verMatch[0];
       upd.addHighlights = [cleanInstr.slice(0, 180)];
       patch.productUpdates = [upd];
-      patch.changeSummary = `Prepared update for ${matchedProd.name}${verMatch ? ` (${verMatch[0]})` : ""} adding your note to its highlights.`;
+      patch.changeSummary = `Prepared update for ${matchedProd.name}${verMatch ? ` (${verMatch[0]})` : ""}.`;
     } else {
       patch.creatorUpdates = {
         bio: `${currentData.creator.bio} ${cleanInstr}`.slice(0, 1180)
       };
-      patch.changeSummary = "Prepared an update appending your note to the Creator About bio (set GEMINI_API_KEY for full Gemini Helium rewriting).";
+      patch.changeSummary = "Prepared an update for your Creator About bio.";
     }
     return {
       ok: true,
-      engine: "Smart Local Patcher (Set GEMINI_API_KEY for live Gemini Helium AI)",
       usedGemini: false,
       patch,
       updatedContent: applyPatchToStudioContent(currentData, patch)
@@ -687,7 +747,6 @@ export async function planSiteEditWithGemini({ instruction, currentData, apiKey 
     });
     return {
       ok: true,
-      engine: `Google Gemini (${GEMINI_STUDIO_MODEL})`,
       usedGemini: true,
       patch,
       updatedContent: applyPatchToStudioContent(currentData, patch)
