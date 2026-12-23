@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-23T18:30:00+08:00",
+  "studio": {
+    "name": "Chee Loong Studios",
+    "fullName": "Chee Loong App Studios",
+    "shortMark": "CL",
+    "tagline": "Thoughtful cross-platform apps crafted for everyday clarity.",
+    "heroKicker": "CL App Studios · Independent Software Studio · Singapore & Australia",
+    "heroHeadline": "Calm, practical apps built for real life — across every device you own.",
+    "heroSubheadline": "Chee Loong App Studios is the independent software studio of Keloth Chee Loong Justyn Dylan. We design and ship privacy-first, beginner-friendly tools spanning personal finance, public speaking, and mindful reflection — unified across Web, Apple, Android, and HarmonyOS.",
+    "designInspiration": "Squarespace Adri × Syncra Editorial Studio System · CL Pine, Brass & Alabaster Palette",
+    "primaryCtaLabel": "Explore Products",
+    "secondaryCtaLabel": "Meet the Creator",
+    "metrics": [
+      { "value": "03", "label": "Flagship Platforms" },
+      { "value": "04", "label": "OS Ecosystems" },
+      { "value": "100%", "label": "Privacy-First & Free on Web" },
+      { "value": "AI+", "label": "Gemini-Powered Workflows" }
+    ],
+    "pillars": [
+      {
+        "num": "01",
+        "title": "Human-First Clarity",
+        "description": "Every product strips away jargon and clutter so first-time users feel calm, guided, and confident from their very first screen."
+      },
+      {
+        "num": "02",
+        "title": "True Multi-Platform Craft",
+        "description": "Instant zero-install WebApps hosted on Cloudflare's global edge, paired with native Apple SwiftUI, Android Material 3, and HarmonyOS NEXT shells."
+      },
+      {
+        "num": "03",
+        "title": "Responsible & Private AI",
+        "description": "Built with clear AI fallibility notices, server-side API keys, zero-PII private reflections, and real-device human testing before every release."
+      },
+      {
+        "num": "04",
+        "title": "Built to Evolve",
+        "description": "Non-destructive updates, open GitHub repositories, and an integrated Gemini Co-Author Studio so new apps and features ship smoothly."
+      }
+    ],
+    "githubUrl": "https://github.com/jdkeloth",
+    "portfolioUrl": "https://justynkeloth.online",
+    "contactEmail": "jdkeloth@gmail.com"
+  },
+  "products": [
+    {
+      "id": "justtaxlah",
+      "index": "01",
+      "name": "JustTaxLah!",
+      "subtitle": "Global Personal, Equity & Creator Tax OS",
+      "version": "v6.1.0",
+      "category": "Personal Finance & Tax",
+      "accentHex": "#0B4F3E",
+      "icon": "assets/icons/justtaxlah-icon.svg",
+      "status": "Live on WebApp · 4-OS Native Shells Ready",
+      "tagline": "Tax made calm and clear — even on your very first return.",
+      "summary": "A beginner-friendly personal, equity, and creator tax suite across 9 global jurisdictions. Pick your country, add only what applies to you, see exactly what cash to put aside, and learn step by step with an AI Tax Accountant and 16-video animated academy.",
+      "description": "Built under CL App Studios to demystify personal tax for everyday earners, tech employees with ESPP/RSU share grants, and independent creators. JustTaxLah! combines a 9-country tax engine (Australia ATO, Singapore IRAS, US IRS, UK HMRC, Malaysia LHDN, New Zealand IRD, Canada CRA, Hong Kong IRD, and Custom Global) with end-to-end AES-256-GCM encrypted vault sync, a zero-eval Gemini 4 AI Feature Lab, and native Apple, Android, and HarmonyOS shells.",
+      "highlights": [
+        "9 Global Tax Jurisdictions + Custom Country Engine with live brackets, levies & CGT rules",
+        "Employer ESPP & RSU Dual-Date FX Engine, Div 83A, 30-day checks & Share Vault",
+        "AI Tax Accountant (Gemini 4 + Siri AI on Apple) with mandatory fallibility disclosures",
+        "Gemini AI Feature Lab (/features) syncing live zero-eval calculators across all 4 OSes",
+        "16-Video Cartoon Tax Academy ('Coach Lah') with Gemini narration & plain-English guides",
+        "AES-256-GCM encrypted vaults, HMAC-SHA256 integrity seal, Supabase RLS & offline HTML"
+      ],
+      "platforms": [
+        { "id": "web", "name": "Cloudflare WebApp", "detail": "Instant browser app — Free now", "status": "Live", "url": "https://justtaxlah.clappstudio.workers.dev/" },
+        { "id": "aistudio", "name": "Google AI Studio", "detail": "Live AI Studio hosted preview", "status": "Live", "url": "https://justtaxlah.ai.studio/" },
+        { "id": "apple", "name": "Apple (iOS / iPad / Mac / Vision / Watch)", "detail": "Native SwiftUI, Siri Intents & Face ID", "status": "Connecting", "url": "https://justtaxlah.clappstudio.workers.dev/download" },
+        { "id": "android", "name": "Android (Google Play)", "detail": "Native Kotlin Material 3 (SDK 35)", "status": "Coming Soon", "url": "https://justtaxlah.clappstudio.workers.dev/download" },
+        { "id": "harmonyos", "name": "Huawei HarmonyOS NEXT", "detail": "Native ArkTS / ArkUI AppGallery build", "status": "Coming Soon", "url": "https://justtaxlah.clappstudio.workers.dev/download" },
+        { "id": "offline", "name": "Standalone Offline HTML", "detail": "Single-file zero-server offline bundle", "status": "Available", "url": "https://github.com/jdkeloth/JustTaxLah" }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/screenshots/justtaxlah-welcome.png",
+          "title": "Calm Beginner-First Welcome Homepage",
+          "caption": "Alabaster & Pine editorial onboarding with 3-step guidance and smart device-aware store badges."
+        },
+        {
+          "src": "assets/screenshots/justtaxlah-dashboard.png",
+          "title": "Command Centre & Tax Put-Aside Vault",
+          "caption": "Clear live tax estimate, 100% funded Put-Aside progress bar, and instant country switching across 9 authorities."
+        },
+        {
+          "src": "assets/screenshots/justtaxlah-features.png",
+          "title": "Gemini 4 AI Feature Lab",
+          "caption": "Build and preview custom tax calculators safely via a zero-eval engine synced across Web, Apple, Android & HarmonyOS."
+        },
+        {
+          "src": "assets/screenshots/justtaxlah-ai-accountant.png",
+          "title": "Responsible AI Tax Accountant",
+          "caption": "Plain-English tax Q&A backed by server-side AI proxies and clear fallibility reminders."
+        },
+        {
+          "src": "assets/screenshots/justtaxlah-academy.png",
+          "title": "16-Video Cartoon Tax Academy",
+          "caption": "Narrated visual beginner explainers walking newcomers through brackets, deductions, and filing steps."
+        }
+      ],
+      "links": {
+        "live": "https://justtaxlah.clappstudio.workers.dev/",
+        "aiStudio": "https://aistudio.google.com/apps/b4e497c0-f5ed-4c97-a86e-1c11b00ff777?showPreview=true&showAssistant=true",
+        "aiStudioLive": "https://justtaxlah.ai.studio/",
+        "github": "https://github.com/jdkeloth/JustTaxLah",
+        "download": "https://justtaxlah.clappstudio.workers.dev/download"
+      },
+      "techStack": ["Cloudflare Workers & KV", "Supabase Forced RLS", "Gemini 4 Interactions API", "SwiftUI (5 Apple OSes)", "Kotlin Material 3", "HarmonyOS ArkUI"]
+    },
+    {
+      "id": "stagepulsesuper",
+      "index": "02",
+      "name": "StagePulseSuper",
+      "subtitle": "Public Speaking & Club Operations Platform",
+      "version": "v4.14",
+      "category": "Community & Productivity",
+      "accentHex": "#004165",
+      "icon": "assets/icons/stagepulsesuper-icon.png",
+      "status": "Live on WebApp · 4-OS Cross-Platform Suite",
+      "tagline": "Every speech, perfectly timed — uniting precision ±30s timing lights, AI Ah Counter, live QR voting & club portals.",
+      "summary": "A 19-module public speaking and meeting operations platform built to run weekly club meetings smoothly across laptops and phones—featuring official ±30s stage signal lights, live microphone AI Ah Counter, zero-login QR ballots, TME running scripts, and white-label club portals.",
+      "description": "Born from running real weekly speaking club meetings and engineered into a full cross-platform suite under CL App Studios. StagePulseSuper pairs a Squarespace-inspired architectural studio interface with Cloudflare KV real-time voting portals (/v/:code), dedicated Toastmaster of the Evening intro collectors (/tme/:code) with live teleprompter, instant A4 PDF evaluations, 8-language support, and native apps across Apple, Android/Huawei HMS, and HarmonyOS NEXT.",
+      "highlights": [
+        "Official ±30s Stage Signal Lights Timer with Table Topics pacing & live preview",
+        "Voice AI Ah Counter (live filler-word tally) & instant 3-part A4 PDF evaluation reports",
+        "3-Engine Live Voting: Zero-login Cloudflare KV QR Ballots, Google Forms & Mentimeter",
+        "Dedicated TME Intro Collector (/tme/:code) with auto-assembled Running Script & Teleprompter",
+        "White-label Club Websites, Role Sign-Ups, Pathways progress & Exco Finance suite",
+        "8 languages, Quick Jump (Cmd+K) Spotlight palette, Passkey/Keychain auth & AI Stage Spark"
+      ],
+      "platforms": [
+        { "id": "web", "name": "Cloudflare WebApp + KV", "detail": "Instant browser app & QR portals — Free forever", "status": "Live", "url": "https://stagepulsesuper.sryze.cc" },
+        { "id": "aistudio", "name": "Google AI Studio", "detail": "Live AI Studio hosted preview", "status": "Live", "url": "https://stagepulsesuper.ai.studio/" },
+        { "id": "apple", "name": "Apple (iOS / iPadOS / macOS)", "detail": "Native SwiftUI Universal App & Split View", "status": "Coming Soon", "url": "https://stagepulsesuper.sryze.cc" },
+        { "id": "android", "name": "Android (Google Play & Huawei HMS)", "detail": "Kotlin Jetpack Compose dual-flavor app", "status": "Coming Soon", "url": "https://stagepulsesuper.sryze.cc" },
+        { "id": "harmonyos", "name": "Huawei HarmonyOS NEXT", "detail": "Native ArkTS / ArkUI Hvigor build", "status": "Coming Soon", "url": "https://stagepulsesuper.sryze.cc" }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/screenshots/stagepulse-hero.png",
+          "title": "StagePulseSuper Landing & Club Code Entry",
+          "caption": "Unified public speaking launchpad with Officer Sign In, Interactive Preview, and instant Club Web Code routing."
+        },
+        {
+          "src": "assets/screenshots/stagepulse-workspace.png",
+          "title": "Meeting Role Hub & Quick Access",
+          "caption": "One-tap launch for Timer, AI Ah Counter, 3-Engine Voting, Club Portal, Table Topics AI, Pathways & Finance."
+        },
+        {
+          "src": "assets/screenshots/stagepulse-voting.png",
+          "title": "Zero-Login QR Ballot & Live Cloud Tally",
+          "caption": "Members scan a QR code on their phones to vote with 1-vote lock, secret-ballot reveal, and instant CSV/award sync."
+        }
+      ],
+      "links": {
+        "live": "https://stagepulsesuper.sryze.cc",
+        "liveMirror": "https://stagepulsesuper.clappstudio.workers.dev",
+        "aiStudio": "https://aistudio.google.com/apps/d8c85399-f0eb-41e7-8647-12e1d6229a25?showPreview=true&showAssistant=true",
+        "aiStudioLive": "https://stagepulsesuper.ai.studio/",
+        "github": "https://github.com/jdkeloth/StagePulseSuper"
+      },
+      "techStack": ["Cloudflare Workers & KV", "HTML5 Audio & Speech API", "jsPDF Engine", "SwiftUI Universal", "Kotlin Jetpack Compose", "HarmonyOS ArkUI"]
+    },
+    {
+      "id": "quiethorizon",
+      "index": "03",
+      "name": "Quiet Horizon",
+      "subtitle": "Privacy-First Reflection Journal & AI Reading Sanctuary",
+      "version": "v1.2",
+      "category": "Editorial & Wellness",
+      "accentHex": "#385C48",
+      "icon": "assets/icons/quiethorizon-icon.svg",
+      "status": "Live on Web · Open Source on GitHub",
+      "tagline": "Finding steady ground after a heavy season — a calm journal powered by privacy-preserving edge AI.",
+      "summary": "A tranquil personal reflection journal, illustrated 7-chapter storybook, and privacy-first AI reading companion hosted on Cloudflare Workers, D1, and Workers AI—where private visitor reflections are never stored or exposed.",
+      "description": "Quiet Horizon explores how AI and accessible editorial web design can bring stillness instead of noise. Readers can switch between Daylight and Quiet Dusk themes, enlarge text with A+ controls, listen to narrated daily reflections via Gemini Studio Baritone TTS, explore 7 illustrated storybook chapters, and pause with a private 'Reflect With AI' companion that distills only anonymous 3–6 word universal emotional themes.",
+      "highlights": [
+        "Multi-page accessible editorial journal: Reflections, Daily Videos, Lessons, 7-Chapter Storybook & Forward",
+        "Privacy-First 'Reflect With AI' (Workers AI) — private reader thoughts are never stored or shared",
+        "Anonymous Community Themes distilled into 3–6 word universal feelings in Cloudflare D1",
+        "Gemini Studio Baritone TTS narration, Daylight / Quiet Dusk themes & A+ Large Text accessibility",
+        "Automated daily reflection Cron triggers (8:00 AM SGT), RSS feed & PBKDF2-SHA256 Author Studio",
+        "Mirrored automatically to WordPress.com with two-way GitHub backup sync"
+      ],
+      "platforms": [
+        { "id": "web", "name": "Responsive WebApp (Custom Domain)", "detail": "Cloudflare Workers, D1, KV & Workers AI", "status": "Live", "url": "https://quiethorizon.dpdns.org/" },
+        { "id": "workers", "name": "Cloudflare Workers Edge", "detail": "Global edge fallback URL", "status": "Live", "url": "https://quiet-horizon.clappstudio.workers.dev/" },
+        { "id": "wordpress", "name": "WordPress.com Companion", "detail": "Synced essay archive & reader feed", "status": "Live", "url": "https://justynkeloth.wordpress.com" },
+        { "id": "aistudio", "name": "Google AI Studio Workspace", "detail": "Connected AI Studio web project", "status": "Live", "url": "https://aistudio.google.com/apps/848bfe99-38a8-4765-bea6-b12cbc537be8?showPreview=true&showAssistant=true" },
+        { "id": "github", "name": "GitHub Open Source", "detail": "Full source code & CI workflow", "status": "Open Source", "url": "https://github.com/jdkeloth/QuietHorizon" }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/screenshots/quiethorizon-home.png",
+          "title": "Editorial Journal & AI Reading Companion",
+          "caption": "Warm Fraunces typography, Dawn Horizon Crest emblem, A+ Text / Dusk controls, and personalized mood reflections."
+        },
+        {
+          "src": "assets/screenshots/quiethorizon-horizon.jpg",
+          "title": "Interactive Visual Storybook — Chapter I",
+          "caption": "Cohesive illustrated 16:9 storybook chapter artwork with ambient stillness and read-aloud narration."
+        },
+        {
+          "src": "assets/screenshots/quiethorizon-storybook.jpg",
+          "title": "Quiet Evening Reflections",
+          "caption": "Original semi-realistic illustrated chapter art accompanying reflections on resilience and moving forward."
+        }
+      ],
+      "links": {
+        "live": "https://quiethorizon.dpdns.org/",
+        "liveMirror": "https://quiet-horizon.clappstudio.workers.dev/",
+        "aiStudio": "https://aistudio.google.com/apps/848bfe99-38a8-4765-bea6-b12cbc537be8?showPreview=true&showAssistant=true",
+        "github": "https://github.com/jdkeloth/QuietHorizon",
+        "wordpress": "https://justynkeloth.wordpress.com"
+      },
+      "techStack": ["Cloudflare Workers", "Cloudflare D1 & KV", "Workers AI & Cron", "Gemini TTS (v1beta)", "WordPress.com Sync", "WCAG Accessible CSS"]
+    }
+  ],
+  "creator": {
+    "displayName": "Keloth Chee Loong Justyn Dylan",
+    "studioAlias": "Chee Loong (Justyn)",
+    "title": "Founder & Independent Creator — Chee Loong App Studios",
+    "roleSubtitle": "IT Graduate · MBA (Future Business) · Apple Retail Specialist · YMCA Toastmasters VP PR",
+    "location": "Singapore · Australia · Remote",
+    "portrait": "assets/creator/justyn-hero-board.jpg",
+    "avatar": "assets/creator/justyn-avatar.jpg",
+    "portraitCaption": "Keloth Chee Loong Justyn Dylan · Apple Developer Center",
+    "headline": "Bridging frontline human experience, business strategy, and practical cross-platform software.",
+    "bio": "I am Keloth Chee Loong Justyn Dylan — founder of Chee Loong App Studios (CL App Studios). With a Bachelor of Information Technology and an MBA in Future Business from Flinders University, alongside hands-on customer care and technical troubleshooting as an Apple Retail Specialist (20 consecutive 5-star NPS ratings) and Vice President of Public Relations at YMCA Toastmasters Club Singapore, I build independent apps that solve everyday problems with warmth, accessibility, and responsible AI.",
+    "philosophy": "Technology works best when it lowers stress. Whether someone is filing their first tax return in JustTaxLah!, timing a speech in StagePulseSuper, or taking a quiet breath in Quiet Horizon, every app under Chee Loong App Studios is tested on real hardware and designed to respect your privacy.",
+    "experience": [
+      {
+        "title": "Founder & Independent App Creator",
+        "organization": "Chee Loong App Studios (CL App Studios)",
+        "period": "2024 – Present",
+        "summary": "Architected, designed, and shipped JustTaxLah!, StagePulseSuper, and Quiet Horizon across Cloudflare Workers, Apple SwiftUI, Android Material 3, and Huawei HarmonyOS NEXT using responsible Gemini & Antigravity engineering workflows."
+      },
+      {
+        "title": "Specialist",
+        "organization": "Apple Rundle Place",
+        "period": "Jun 2022 – Present",
+        "summary": "Delivered customer consultations in the Product Zone with 20 consecutive 5-star Net Promoter ratings, EasyPay POS operations, IMAC & desktop troubleshooting, and clear end-user guidance across macOS and iOS."
+      },
+      {
+        "title": "Vice President of Public Relations",
+        "organization": "YMCA Toastmasters Club Singapore",
+        "period": "Current",
+        "summary": "Leads club digital communications across Instagram, Facebook, Eventbrite, and TikTok; produces club video content in Final Cut Pro and iMovie; champions speaking club technology and community growth."
+      },
+      {
+        "title": "Innovation Lab Assistant",
+        "organization": "City Library Adelaide",
+        "period": "Jun 2021 – Jun 2022",
+        "summary": "Trained members of the public in 3D printing technology and supported hands-on community innovation workshops."
+      }
+    ],
+    "education": [
+      { "degree": "Master of Business Administration (Future Business)", "institution": "Flinders University", "period": "2024 – 2025" },
+      { "degree": "Graduate Certificate in Business Administration", "institution": "Flinders University", "period": "2024" },
+      { "degree": "Bachelor of Information Technology", "institution": "Flinders University", "period": "2019 – 2021" }
+    ],
+    "certifications": [
+      { "title": "AI for Research and Insights", "issuer": "Google (Coursera)", "date": "Jun 2026", "url": "https://www.coursera.org/account/accomplishments/verify/XS563MMAEU6W" },
+      { "title": "AI for Brainstorming and Planning", "issuer": "Google (Coursera)", "date": "May 2026", "url": "https://www.coursera.org/account/accomplishments/verify/LW7GORQETFL3" },
+      { "title": "AI Fundamentals", "issuer": "Google (Coursera)", "date": "May 2026", "url": "https://www.coursera.org/account/accomplishments/verify/6Q26BY2RJ49C" },
+      { "title": "Hubro Strategic Marketing Simulation", "issuer": "Flinders MBA / Hubro", "date": "Mar 2024", "url": "https://play.hubro.education/diploma/bhehcH8r5vEoXNAN8/FLkaN6wADvycboQPS" },
+      { "title": "Most Outstanding IT Final Year Project Presentation", "issuer": "Flinders University", "date": "Nov 2021", "url": "" },
+      { "title": "CCNA: Introduction to Networks", "issuer": "Cisco Networking Academy", "date": "Aug 2021", "url": "" }
+    ],
+    "socials": {
+      "github": "https://github.com/jdkeloth",
+      "linkedin": "https://www.linkedin.com/in/keloth-chee-loong-justyn-dylan-aa5105180",
+      "portfolio": "https://justynkeloth.online",
+      "wordpress": "https://justynkeloth.wordpress.com",
+      "email": "jdkeloth@gmail.com"
+    }
+  }
+}

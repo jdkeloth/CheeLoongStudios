@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="qh-sky" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#223b2d"/>
+      <stop offset="55%" stop-color="#385c48"/>
+      <stop offset="100%" stop-color="#5d836b"/>
+    </linearGradient>
+    <linearGradient id="qh-sun" x1="32" y1="16" x2="32" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd27d"/>
+      <stop offset="60%" stop-color="#f2a649"/>
+      <stop offset="100%" stop-color="#d97a26"/>
+    </linearGradient>
+    <radialGradient id="qh-glow" cx="50%" cy="52%" r="44%">
+      <stop offset="0%" stop-color="#ffd27d" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd27d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#qh-sky)"/>
+  <circle cx="32" cy="34" r="24" fill="url(#qh-glow)"/>
+  <path d="M48 13.5L49.2 16.3L52 17.5L49.2 18.7L48 21.5L46.8 18.7L44 17.5L46.8 16.3Z" fill="#ffe7b3"/>
+  <circle cx="17" cy="19" r="1.6" fill="#ffe7b3" fill-opacity="0.7"/>
+  <circle cx="32" cy="35" r="12.5" fill="url(#qh-sun)"/>
+  <path d="M6 40.5C14.5 35.5 23 36.2 32 39.8C41 43.4 49.5 42.5 58 37.5V49C58 55.6 52.6 61 46 61H18C11.4 61 6 55.6 6 49V40.5Z" fill="#f8f5ee" fill-opacity="0.94"/>
+  <path d="M6 47.2C15.5 43.8 24.5 44.5 33.5 47.6C42.5 50.7 50.5 49.6 58 45.8V50C58 56.1 53.1 61 47 61H17C10.9 61 6 56.1 6 50V47.2Z" fill="#d9e7de"/>
+  <path d="M21 51.5C25.5 50.2 30.5 50.6 35.5 52C39 53 42 52.8 44.5 52" stroke="#385c48" stroke-width="2" stroke-linecap="round" stroke-opacity="0.55"/>
+</svg>

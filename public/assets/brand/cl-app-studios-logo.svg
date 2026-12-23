@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="CL App Studios — Chee Loong App Studios Logo">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="2.5"/>
+  <rect x="8" y="8" width="48" height="48" rx="11" stroke="#D8A25E" stroke-opacity="0.28" stroke-width="1.2"/>
+  <!-- Architectural C -->
+  <path d="M31 20.5C24.4 20.5 19 25.6 19 32C19 38.4 24.4 43.5 31 43.5" stroke="#F7F4EC" stroke-width="4.4" stroke-linecap="round"/>
+  <!-- Precision L interlocking on right -->
+  <path d="M34.5 19.5V43.5H45.5" stroke="#D8A25E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Corner Studio Spark -->
+  <circle cx="44.5" cy="21" r="2.6" fill="#34D399"/>
+</svg>

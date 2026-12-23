@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="116" fill="#144538"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" stroke="#d8a25e" stroke-opacity="0.34" stroke-width="4"/>
+  <!-- Architectural folded ledger page -->
+  <path d="M132 104H314L380 170V408H132V104Z" rx="22" fill="#f7f4ec"/>
+  <path d="M314 104V170H380L314 104Z" fill="#d8a25e"/>
+  <!-- Crisp bespoke J/L ledger mark -->
+  <path d="M184 188H286" stroke="#144538" stroke-width="26" stroke-linecap="round"/>
+  <path d="M235 188V300C235 326 218 342 194 342C182 342 173 338 168 333" stroke="#144538" stroke-width="26" stroke-linecap="round"/>
+  <!-- Warm Terracotta / Gold verified balance tally -->
+  <path d="M276 296L306 326L354 252" stroke="#c86d28" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="176" y1="374" x2="336" y2="374" stroke="#144538" stroke-opacity="0.18" stroke-width="8" stroke-linecap="round"/>
+</svg>

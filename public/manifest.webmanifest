@@ -1,0 +1,17 @@
+{
+  "name": "Chee Loong Studios — CL App Studios",
+  "short_name": "CL Studios",
+  "description": "Official product showcase and creator hub for Chee Loong App Studios: JustTaxLah!, StagePulseSuper, and Quiet Horizon.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EC",
+  "theme_color": "#143C32",
+  "icons": [
+    {
+      "src": "/assets/brand/cl-app-studios-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

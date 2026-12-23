@@ -1,0 +1,23 @@
+{
+  "name": "chee-loong-studios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "description": "Chee Loong Studios (CL App Studios) — Official multi-product showcase, Creator About hub, and Gemini-assisted Studio CMS for JustTaxLah!, StagePulseSuper, Quiet Horizon, and future apps.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "lint": "node --check server.mjs && node --check src/gemini-studio.mjs && node --check src/worker.mjs && node --check public/app.js && node --check scripts/build_cloudflare.mjs",
+    "test": "node --test tests/studio.test.mjs",
+    "build": "node scripts/build_cloudflare.mjs",
+    "validate": "npm run lint && npm test && npm run build",
+    "deploy:dry-run": "node scripts/build_cloudflare.mjs && cf deploy --prebuilt --dry-run",
+    "deploy": "node scripts/build_cloudflare.mjs && cf deploy --prebuilt"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0"
+  }
+}

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="alabaster">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chee Loong Studios — CL App Studios | JustTaxLah!, StagePulseSuper &amp; Quiet Horizon</title>
+  <meta name="description" content="Chee Loong App Studios (CL App Studios) — Independent software studio of Keloth Chee Loong Justyn Dylan. Explore JustTaxLah!, StagePulseSuper, and Quiet Horizon across Web, Apple, Android, and HarmonyOS." />
+  <meta property="og:title" content="Chee Loong Studios — CL App Studios" />
+  <meta property="og:description" content="Thoughtful cross-platform apps crafted for everyday clarity: JustTaxLah!, StagePulseSuper, and Quiet Horizon." />
+  <meta property="og:image" content="assets/screenshots/justtaxlah-welcome.png" />
+  <meta name="theme-color" content="#143C32" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================================
+       HEADER — Squarespace Adri Hairline Bar in CL Pine, Brass & Alabaster
+       ========================================================================= -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" data-route="home" aria-label="Chee Loong Studios — Home">
+        <span class="cl-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" width="40" height="40">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="2.5" />
+            <rect x="8" y="8" width="48" height="48" rx="11" stroke="#D8A25E" stroke-opacity="0.28" stroke-width="1.2" />
+            <path d="M31 20.5C24.4 20.5 19 25.6 19 32C19 38.4 24.4 43.5 31 43.5" stroke="#F7F4EC" stroke-width="4.4" stroke-linecap="round" />
+            <path d="M34.5 19.5V43.5H45.5" stroke="#D8A25E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="44.5" cy="21" r="2.6" fill="#34D399" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name" id="headerStudioName">Chee Loong Studios</span>
+          <span class="brand-sub" id="headerStudioSub">CL App Studios</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="/" data-route="home" data-nav="home" aria-current="page">Studio</a></li>
+          <li><a href="/products" data-route="products" data-nav="products">Products</a></li>
+          <li><a href="/platforms" data-route="platforms" data-nav="platforms">Platforms</a></li>
+          <li><a href="/about" data-route="about" data-nav="about">About &amp; Creator</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill" id="themeToggleBtn" aria-label="Switch studio theme" title="Toggle Daylight Alabaster / Studio Obsidian Pine">
+          <span id="themeToggleIcon" aria-hidden="true"></span>
+          <span class="hide-sm" id="themeToggleLabel">Obsidian</span>
+        </button>
+
+        <a class="icon-pill" id="headerGithubLink" href="https://github.com/jdkeloth" target="_blank" rel="noopener noreferrer" aria-label="Chee Loong Studios on GitHub" title="GitHub Profile">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span class="hide-md">GitHub</span>
+        </a>
+
+        <a class="btn btn-pine btn-sm" href="/studio" data-route="studio" data-nav="studio">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+            <path d="M19 3v4M21 5h-4" />
+          </svg>
+          <span>Studio CMS</span>
+        </a>
+
+        <button type="button" class="icon-pill mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNavDrawer" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNavDrawer" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container">
+        <ul>
+          <li><a href="/" data-route="home" data-nav="home">Studio</a></li>
+          <li><a href="/products" data-route="products" data-nav="products">Products</a></li>
+          <li><a href="/platforms" data-route="platforms" data-nav="platforms">Platforms</a></li>
+          <li><a href="/about" data-route="about" data-nav="about">About &amp; Creator</a></li>
+          <li><a href="/studio" data-route="studio" data-nav="studio">Studio CMS &amp; Gemini Co-Author</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       MAIN SPA / MULTI-PAGE VIEWS
+       ========================================================================= -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- VIEW 1: STUDIO HOME (Adri 50/50 Editorial Hero + Syncra Dark Index + Case-Study Showcase) -->
+    <div id="view-home" class="page-view" data-view="home">
+      <section class="hero-band" aria-labelledby="heroHeadline">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="kicker-row">
+              <span class="spark-dot" aria-hidden="true"></span>
+              <span id="heroKicker" class="mono-kicker">CL App Studios · Independent Software Studio</span>
+            </div>
+            <h1 id="heroHeadline" class="display-title">
+              Calm, practical apps built for real life — across every device you own.
+            </h1>
+            <p id="heroSubheadline" class="hero-lead"></p>
+
+            <div class="hero-cta-row">
+              <a class="btn btn-pine" href="/products" data-route="products">
+                <span id="heroPrimaryCta">Explore Products</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-brass-outline" href="/about" data-route="about">
+                <span id="heroSecondaryCta">Meet the Creator</span>
+              </a>
+              <a class="btn btn-ghost" href="/studio" data-route="studio">
+                <span>Add App with Gemini</span>
+              </a>
+            </div>
+
+            <div class="hero-footnote">
+              <span>Brand Icon:</span>
+              <strong>CL App Studios</strong>
+              <span aria-hidden="true">&middot;</span>
+              <a href="https://github.com/jdkeloth" id="heroGithubLink" target="_blank" rel="noopener noreferrer">github.com/jdkeloth &#8599;</a>
+            </div>
+          </div>
+
+          <!-- Interactive Flagship Visual Stage (Adri Framed Gallery Card) -->
+          <div class="hero-stage-col">
+            <div class="hero-stage-card" id="heroStageCard">
+              <div class="hero-stage-chrome">
+                <div class="stage-chrome-left">
+                  <span class="stage-cl-mini" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" width="22" height="22">
+                      <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="3" />
+                      <path d="M31 20.5C24.4 20.5 19 25.6 19 32C19 38.4 24.4 43.5 31 43.5" stroke="#F7F4EC" stroke-width="4.4" stroke-linecap="round" />
+                      <path d="M34.5 19.5V43.5H45.5" stroke="#D8A25E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+                      <circle cx="44.5" cy="21" r="3" fill="#34D399" />
+                    </svg>
+                  </span>
+                  <span class="mono-micro" id="heroStageLabel">01 / JUSTTAXLAH!</span>
+                </div>
+                <a class="stage-live-chip" id="heroStageLiveLink" href="https://justtaxlah.clappstudio.workers.dev/" target="_blank" rel="noopener noreferrer">
+                  <span class="spark-dot" aria-hidden="true"></span>
+                  <span>Live WebApp &#8599;</span>
+                </a>
+              </div>
+
+              <button type="button" class="hero-stage-media-btn" id="heroStageLightboxBtn" aria-label="Enlarge featured product screenshot">
+                <img id="heroStageImg" src="assets/screenshots/justtaxlah-welcome.png" alt="Featured Chee Loong Studios product screenshot" />
+              </button>
+
+              <div class="hero-stage-footer">
+                <div>
+                  <strong id="heroStageTitle">JustTaxLah!</strong>
+                  <p id="heroStageSubtitle">Global Personal, Equity &amp; Creator Tax OS</p>
+                </div>
+                <div class="hero-stage-tabs" id="heroStageTabs" role="tablist" aria-label="Featured studio apps"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SYNCRA-INSPIRED ARCHITECTURAL DARK PINE PRODUCT INDEX BAND -->
+      <section class="pine-index-band" aria-labelledby="indexBandTitle">
+        <div class="container">
+          <div class="pine-index-head">
+            <div>
+              <div class="mono-kicker brass-text">STUDIO INDEX · CHEE LOONG APP STUDIOS</div>
+              <h2 id="indexBandTitle" class="serif-h2 light-text">Platforms currently shipping under CL App Studios.</h2>
+            </div>
+            <div class="metrics-strip" id="studioMetricsGrid"></div>
+          </div>
+
+          <div class="syncra-index-list" id="syncraProductIndex"></div>
+        </div>
+      </section>
+
+      <!-- ADRI-INSPIRED ALTERNATING 50/50 EDITORIAL PRODUCT SHOWCASE -->
+      <section class="showcase-section" id="homeProductsSection" aria-labelledby="showcaseHeading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="mono-kicker">THE SUITE · SCREENSHOTS &amp; AVAILABILITY</div>
+              <h2 id="showcaseHeading" class="serif-h2">Every platform, designed with calm precision.</h2>
+            </div>
+            <a class="editorial-arrow-link" href="/products" data-route="products">
+              <span>Browse All Products</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="case-study-stack" id="homeProductShowcases"></div>
+        </div>
+      </section>
+
+      <!-- STUDIO APPROACH / 4 EDITORIAL PILLARS -->
+      <section class="pillars-section" aria-labelledby="pillarsHeading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <div class="mono-kicker">STUDIO CRAFT</div>
+              <h2 id="pillarsHeading" class="serif-h2">How Chee Loong Studios builds software.</h2>
+            </div>
+            <a class="editorial-arrow-link" href="/platforms" data-route="platforms">
+              <span>View Platform Matrix</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div class="pillars-grid" id="studioPillarsGrid"></div>
+        </div>
+      </section>
+
+      <!-- CREATOR SPOTLIGHT BAND -->
+      <section class="creator-teaser-section" aria-labelledby="creatorTeaserHeading">
+        <div class="container creator-teaser-grid">
+          <figure class="creator-portrait-frame">
+            <button type="button" class="portrait-zoom-btn" id="homeCreatorZoomBtn" aria-label="Enlarge portrait of Keloth Chee Loong Justyn Dylan">
+              <img id="homeCreatorPortrait" src="assets/creator/justyn-hero-board.jpg" alt="Keloth Chee Loong Justyn Dylan at the Apple Developer Center" loading="lazy" />
+            </button>
+            <figcaption id="homeCreatorCaption" class="portrait-caption">Keloth Chee Loong Justyn Dylan · Apple Developer Center</figcaption>
+          </figure>
+
+          <div class="creator-teaser-copy">
+            <div class="mono-kicker">FOUNDER &amp; CREATOR</div>
+            <h2 id="creatorTeaserHeading" class="serif-h2">Meet Chee Loong (Justyn) — the maker behind CL App Studios.</h2>
+            <p id="homeCreatorBio" class="editorial-body"></p>
+            <blockquote id="homeCreatorPhilosophy" class="editorial-quote"></blockquote>
+
+            <div class="creator-badges-row" id="homeCreatorBadges"></div>
+
+            <div class="hero-cta-row">
+              <a class="btn btn-pine" href="/about" data-route="about">Read Full About &amp; Creator Story &rarr;</a>
+              <a class="btn btn-brass-outline" id="homePortfolioLink" href="https://justynkeloth.online" target="_blank" rel="noopener noreferrer">Career Portfolio &#8599;</a>
+              <a class="btn btn-ghost" id="homeGithubLink" href="https://github.com/jdkeloth" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GEMINI CO-AUTHOR FUTURE APPS BANNER -->
+      <section class="gemini-callout-band" aria-labelledby="geminiCalloutTitle">
+        <div class="container">
+          <div class="gemini-callout-card">
+            <div class="gemini-callout-copy">
+              <div class="mono-kicker brass-text">EDITABLE STUDIO · GEMINI CO-AUTHOR</div>
+              <h2 id="geminiCalloutTitle" class="serif-h2 light-text">Built a new app? Let Gemini write &amp; publish it for you.</h2>
+              <p class="light-muted">
+                Feeling too busy to write marketing copy, platform badges, and specs from scratch? Open the built-in <strong>Studio CMS</strong>, paste your rough notes, GitHub link, AI Studio URL, or screenshots — and Gemini will draft, structure, and add the new product directly into Chee Loong Studios.
+              </p>
+            </div>
+            <div class="gemini-callout-actions">
+              <a class="btn btn-brass" href="/studio" data-route="studio">Open Gemini Studio CMS &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: PRODUCTS DIRECTORY (/products) -->
+    <div id="view-products" class="page-view" data-view="products" hidden>
+      <section class="subpage-hero">
+        <div class="container">
+          <div class="mono-kicker">CL APP STUDIOS CATALOG</div>
+          <h1 class="display-title">Products &amp; Platforms</h1>
+          <p class="hero-lead">Explore every application built under Chee Loong App Studios — complete with live screenshots, platform availability, AI Studio workspaces, and GitHub repositories.</p>
+
+          <div class="filter-bar" id="productsFilterBar" role="tablist" aria-label="Filter products by category"></div>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container">
+          <div class="products-directory-grid" id="productsDirectoryGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: PRODUCT DETAIL PAGE (/products/:id) -->
+    <div id="view-product-detail" class="page-view" data-view="product-detail" hidden>
+      <section class="section-pad">
+        <div class="container" id="productDetailContainer"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 4: PLATFORM AVAILABILITY MATRIX (/platforms) -->
+    <div id="view-platforms" class="page-view" data-view="platforms" hidden>
+      <section class="subpage-hero">
+        <div class="container">
+          <div class="mono-kicker">MULTI-ECOSYSTEM REACH</div>
+          <h1 class="display-title">Where Our Apps Are Available</h1>
+          <p class="hero-lead">Every Chee Loong App Studios product launches free on the global Cloudflare WebApp edge first — with native Apple, Android, and Huawei HarmonyOS builds engineered alongside it.</p>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container">
+          <div class="ecosystem-cards-grid" id="ecosystemSummaryGrid"></div>
+
+          <div class="matrix-card">
+            <div class="matrix-header">
+              <div>
+                <div class="mono-kicker">LIVE AVAILABILITY MATRIX</div>
+                <h2 class="serif-h2">Product &times; Platform Matrix</h2>
+              </div>
+              <a class="btn btn-pine btn-sm" href="/studio" data-route="studio">+ Add Future App</a>
+            </div>
+            <div class="table-scroll">
+              <table class="platform-matrix-table" id="platformMatrixTable"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 5: ABOUT & CREATOR PAGE (/about) -->
+    <div id="view-about" class="page-view" data-view="about" hidden>
+      <section class="subpage-hero about-hero-band">
+        <div class="container about-hero-grid">
+          <div class="about-hero-copy">
+            <div class="mono-kicker">ABOUT CHEE LOONG STUDIOS &amp; CREATOR</div>
+            <h1 class="display-title" id="aboutCreatorName">Keloth Chee Loong Justyn Dylan</h1>
+            <p class="about-role-line" id="aboutCreatorSubtitle"></p>
+            <p class="hero-lead" id="aboutCreatorBio"></p>
+
+            <div class="social-pill-bar" id="aboutSocialBar"></div>
+          </div>
+
+          <figure class="creator-portrait-frame">
+            <button type="button" class="portrait-zoom-btn" id="aboutCreatorZoomBtn" aria-label="Enlarge creator portrait">
+              <img id="aboutCreatorPortrait" src="assets/creator/justyn-hero-board.jpg" alt="Keloth Chee Loong Justyn Dylan" />
+            </button>
+            <figcaption id="aboutCreatorCaption" class="portrait-caption">Keloth Chee Loong Justyn Dylan · Apple Developer Center</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Brand Story & CL Emblem Meaning -->
+      <section class="brand-story-band">
+        <div class="container brand-story-grid">
+          <div class="emblem-showcase-card">
+            <svg viewBox="0 0 64 64" fill="none" width="112" height="112" role="img" aria-label="CL App Studios Official Emblem">
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="2.5" />
+              <rect x="8" y="8" width="48" height="48" rx="11" stroke="#D8A25E" stroke-opacity="0.28" stroke-width="1.2" />
+              <path d="M31 20.5C24.4 20.5 19 25.6 19 32C19 38.4 24.4 43.5 31 43.5" stroke="#F7F4EC" stroke-width="4.4" stroke-linecap="round" />
+              <path d="M34.5 19.5V43.5H45.5" stroke="#D8A25E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="44.5" cy="21" r="2.6" fill="#34D399" />
+            </svg>
+            <div class="palette-swatches" aria-label="Chee Loong Studios brand palette">
+              <span class="swatch"><i style="background:#143C32"></i><code>#143C32</code> Pine</span>
+              <span class="swatch"><i style="background:#D8A25E"></i><code>#D8A25E</code> Brass</span>
+              <span class="swatch"><i style="background:#F7F4EC"></i><code>#F7F4EC</code> Alabaster</span>
+              <span class="swatch"><i style="background:#34D399"></i><code>#34D399</code> Spark</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="mono-kicker">THE CL EMBLEM &amp; STUDIO ETHOS</div>
+            <h2 class="serif-h2">Why Chee Loong App Studios exists.</h2>
+            <p class="editorial-body" id="aboutCreatorPhilosophy"></p>
+            <p class="editorial-body">
+              The <strong>CL</strong> monogram first appeared at the footer of <strong>JustTaxLah!</strong> — an interlocking alabaster <em>C</em> and architectural brass <em>L</em> framed in deep botanical pine, punctuated by an emerald studio spark. Today, it unites every product under one clear promise: practical utility, zero dark patterns, real-hardware craftsmanship, and honest, privacy-first AI.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience, Education & Verified Certifications -->
+      <section class="section-pad">
+        <div class="container credentials-grid">
+          <div>
+            <div class="mono-kicker">EXPERIENCE &amp; LEADERSHIP</div>
+            <h2 class="serif-h2">Background</h2>
+            <div class="timeline-list" id="aboutExperienceList"></div>
+          </div>
+
+          <div>
+            <div class="mono-kicker">EDUCATION</div>
+            <h2 class="serif-h2">Academic Foundation</h2>
+            <div class="timeline-list" id="aboutEducationList"></div>
+
+            <div class="mono-kicker" style="margin-top:40px;">VERIFIED CREDENTIALS</div>
+            <h2 class="serif-h2">Certifications &amp; Honors</h2>
+            <div class="certs-list" id="aboutCertsList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 6: STUDIO CMS & GEMINI CO-AUTHOR (/studio) -->
+    <div id="view-studio" class="page-view" data-view="studio" hidden>
+      <section class="subpage-hero studio-cms-hero">
+        <div class="container">
+          <div class="studio-cms-head">
+            <div>
+              <div class="mono-kicker">CREATOR WORKSPACE · EDITABLE &amp; GEMINI-ASSISTED</div>
+              <h1 class="display-title">Chee Loong Studio CMS</h1>
+              <p class="hero-lead">
+                Add new apps, upload screenshots, update your About page, or hand your raw notes and links to <strong>Gemini AI</strong> to automatically draft and implement updates on your behalf.
+              </p>
+            </div>
+            <div class="studio-runtime-pill" id="studioRuntimePill">
+              <span class="spark-dot" aria-hidden="true"></span>
+              <span id="studioRuntimeLabel">Checking runtime...</span>
+            </div>
+          </div>
+
+          <div class="cms-tabs" role="tablist" aria-label="Studio CMS sections">
+            <button type="button" class="cms-tab" role="tab" aria-selected="true" data-cms-tab="gemini">
+              <span>Gemini AI Co-Author</span>
+            </button>
+            <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="products">
+              <span>Manage Products</span>
+            </button>
+            <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="brand">
+              <span>Brand &amp; Creator Bio</span>
+            </button>
+            <button type="button" class="cms-tab" role="tab" aria-selected="false" data-cms-tab="sync">
+              <span>GitHub Sync &amp; Settings</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad">
+        <div class="container">
+          <div id="cmsGlobalToast" class="cms-toast" role="status" aria-live="polite" hidden></div>
+
+          <!-- CMS TAB 1: GEMINI AI CO-AUTHOR ("LAZY MODE") -->
+          <div class="cms-panel" id="cmsPanel-gemini">
+            <div class="cms-two-col">
+              <div class="cms-card">
+                <div class="mono-kicker">GEMINI AUTO-BUILDER ("LAZY MODE")</div>
+                <h2 class="serif-h2">Give Gemini anything — get a polished showcase.</h2>
+                <p class="cms-hint">
+                  Paste rough notes, a GitHub repo link, an AI Studio URL, a README snippet, or feature bullets. Optionally attach screenshots and click <strong>Generate with Gemini</strong>.
+                </p>
+
+                <div class="mode-switch-row" role="group" aria-label="Gemini Co-Author mode">
+                  <button type="button" class="mode-chip" data-gemini-mode="new-app" aria-pressed="true">Add New App</button>
+                  <button type="button" class="mode-chip" data-gemini-mode="edit-site" aria-pressed="false">Edit Existing App / Site</button>
+                </div>
+
+                <!-- Mode A: Add New App -->
+                <div id="geminiNewAppBox">
+                  <div class="form-field">
+                    <label for="geminiRawNotes">Raw Notes, App Idea, README, or Feature Bullets *</label>
+                    <textarea id="geminiRawNotes" rows="6" placeholder="Example: Built HabitLeaf — a calm daily habit tracker for Singapore &amp; Australia students. Has streak freezes, Apple Watch widget, offline PWA, and Gemini daily encouragement. Live at https://habitleaf.clappstudio.workers.dev and GitHub https://github.com/jdkeloth/HabitLeaf. Currently live on Web and coming soon to Apple App Store &amp; Android."></textarea>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="geminiLiveUrl">Live App / AI Studio URL (Optional)</label>
+                      <input type="url" id="geminiLiveUrl" placeholder="https://myapp.clappstudio.workers.dev" />
+                    </div>
+                    <div class="form-field">
+                      <label for="geminiGithubUrl">GitHub Repo URL (Optional)</label>
+                      <input type="url" id="geminiGithubUrl" placeholder="https://github.com/jdkeloth/MyNewApp" />
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="geminiShotUpload">Attach Screenshots (Optional — Gemini inspects &amp; attaches them!)</label>
+                    <input type="file" id="geminiShotUpload" accept="image/*" multiple class="file-input" />
+                    <div id="geminiUploadedThumbs" class="upload-thumbs-row"></div>
+                  </div>
+
+                  <div class="quick-prompts-row">
+                    <span class="mono-micro">TRY SAMPLE:</span>
+                    <button type="button" class="mini-chip" id="fillSampleAppBtn">AussieTax Pro Sample</button>
+                    <button type="button" class="mini-chip" id="fillSampleApp2Btn">KrisFlyer Miles Tracker Sample</button>
+                  </div>
+
+                  <div class="cms-actions-row">
+                    <button type="button" class="btn btn-pine" id="runGeminiDraftBtn">
+                      <span>Draft &amp; Structure with Gemini</span>
+                    </button>
+                    <button type="button" class="btn btn-ghost" id="clearGeminiDraftBtn">Clear</button>
+                  </div>
+                </div>
+
+                <!-- Mode B: Natural Language Site / App Editor -->
+                <div id="geminiEditSiteBox" hidden>
+                  <div class="form-field">
+                    <label for="geminiEditInstruction">Tell Gemini what to update on Chee Loong Studios *</label>
+                    <textarea id="geminiEditInstruction" rows="5" placeholder="Examples:&#10;• Update JustTaxLah status to 'Live on WebApp &amp; Apple App Store' and mark Apple platform as Live.&#10;• Add a new certification 'Google Cloud Digital Leader (2026)' to my About page.&#10;• Polish my Studio hero headline to emphasize Singapore &amp; Australia independent engineering."></textarea>
+                  </div>
+
+                  <div class="quick-prompts-row">
+                    <span class="mono-micro">QUICK IDEAS:</span>
+                    <button type="button" class="mini-chip" data-edit-example="Update JustTaxLah! to mention v6.2 with improved offline speed and add 'Offline PWA' to its tech stack.">Update JustTaxLah!</button>
+                    <button type="button" class="mini-chip" data-edit-example="Add a highlight to my Creator About page noting that Chee Loong App Studios is open for collaborations and product partnerships.">Add Partnership Note</button>
+                  </div>
+
+                  <div class="cms-actions-row">
+                    <button type="button" class="btn btn-pine" id="runGeminiEditBtn">
+                      <span>Prepare Update with Gemini</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="geminiStatusBox" class="cms-status-note" hidden></div>
+              </div>
+
+              <!-- Live Preview & One-Click Implement Column -->
+              <div class="cms-card preview-card">
+                <div class="mono-kicker">LIVE IMPLEMENTATION PREVIEW</div>
+                <h2 class="serif-h2">Review &amp; Publish in One Click</h2>
+                <div id="geminiPreviewSlot" class="gemini-preview-slot">
+                  <div class="preview-empty">
+                    <div class="preview-empty-icon" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" fill="none" width="44" height="44">
+                        <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="2.5" />
+                        <path d="M32 16l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12z" fill="#D8A25E" />
+                      </svg>
+                    </div>
+                    <strong>Your Gemini-authored preview appears here</strong>
+                    <p>Review the generated copy, platforms, highlights, and screenshots, tweak anything if you like, and click <em>Publish to Chee Loong Studios</em>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CMS TAB 2: MANAGE PRODUCTS (MANUAL ADD / EDIT / REORDER / SCREENSHOTS) -->
+          <div class="cms-panel" id="cmsPanel-products" hidden>
+            <div class="cms-two-col products-cms-layout">
+              <div class="cms-card">
+                <div class="cms-card-header-inline">
+                  <div>
+                    <div class="mono-kicker">STUDIO CATALOG</div>
+                    <h2 class="serif-h2">Current Apps</h2>
+                  </div>
+                  <button type="button" class="btn btn-pine btn-sm" id="cmsNewBlankProductBtn">+ Blank App</button>
+                </div>
+                <div id="cmsProductsList" class="cms-products-list"></div>
+              </div>
+
+              <div class="cms-card" id="cmsProductEditorCard">
+                <div class="mono-kicker">PRODUCT EDITOR</div>
+                <h2 class="serif-h2" id="cmsEditorHeading">Select an app to edit</h2>
+                <form id="cmsProductForm" class="cms-form" hidden>
+                  <input type="hidden" id="editProdId" />
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="editProdName">App Name *</label>
+                      <input type="text" id="editProdName" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdVersion">Version</label>
+                      <input type="text" id="editProdVersion" placeholder="v1.0" />
+                    </div>
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="editProdSubtitle">Subtitle</label>
+                      <input type="text" id="editProdSubtitle" />
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdCategory">Category</label>
+                      <input type="text" id="editProdCategory" placeholder="Personal Finance &amp; Tax" />
+                    </div>
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="form-field">
+                      <label for="editProdStatus">Status Line</label>
+                      <input type="text" id="editProdStatus" placeholder="Live on WebApp · Apple &amp; Android Ready" />
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdAccent">Accent Color</label>
+                      <input type="color" id="editProdAccent" value="#143C32" />
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="editProdTagline">Tagline</label>
+                    <input type="text" id="editProdTagline" />
+                  </div>
+                  <div class="form-field">
+                    <label for="editProdSummary">Short Summary</label>
+                    <textarea id="editProdSummary" rows="3"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="editProdDescription">Full Platform Description</label>
+                    <textarea id="editProdDescription" rows="4"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="editProdHighlights">Key Highlights (one per line)</label>
+                    <textarea id="editProdHighlights" rows="5"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="editProdPlatforms">Where It's Available (format per line: Platform Name | Status | Detail | URL)</label>
+                    <textarea id="editProdPlatforms" rows="5"></textarea>
+                  </div>
+                  <div class="form-grid-3">
+                    <div class="form-field">
+                      <label for="editProdLiveUrl">Live Web URL</label>
+                      <input type="url" id="editProdLiveUrl" />
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdAiStudioUrl">AI Studio URL</label>
+                      <input type="url" id="editProdAiStudioUrl" />
+                    </div>
+                    <div class="form-field">
+                      <label for="editProdGithubUrl">GitHub Repo URL</label>
+                      <input type="url" id="editProdGithubUrl" />
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="editProdTechStack">Tech Stack (comma-separated)</label>
+                    <input type="text" id="editProdTechStack" />
+                  </div>
+                  <div class="form-field">
+                    <label>Screenshots</label>
+                    <div id="editProdShotsList" class="edit-shots-list"></div>
+                    <input type="file" id="editProdAddShotInput" accept="image/*" class="file-input" />
+                  </div>
+                  <div class="cms-actions-row">
+                    <button type="submit" class="btn btn-pine">Save Product Changes</button>
+                    <button type="button" class="btn btn-danger-ghost" id="deleteProdBtn">Delete Product</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- CMS TAB 3: BRAND & CREATOR ABOUT EDITOR -->
+          <div class="cms-panel" id="cmsPanel-brand" hidden>
+            <div class="cms-card">
+              <div class="mono-kicker">STUDIO IDENTITY &amp; CREATOR PROFILE</div>
+              <h2 class="serif-h2">Edit Brand Copy &amp; About Page</h2>
+              <form id="cmsBrandForm" class="cms-form">
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="brandStudioName">Studio Display Name</label>
+                    <input type="text" id="brandStudioName" />
+                  </div>
+                  <div class="form-field">
+                    <label for="brandFullName">Full Legal / Studio Title</label>
+                    <input type="text" id="brandFullName" />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="brandHeroHeadline">Hero Headline</label>
+                  <input type="text" id="brandHeroHeadline" />
+                </div>
+                <div class="form-field">
+                  <label for="brandHeroSubheadline">Hero Subheadline</label>
+                  <textarea id="brandHeroSubheadline" rows="3"></textarea>
+                </div>
+                <hr class="cms-divider" />
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="creatorNameInput">Creator Full Name</label>
+                    <input type="text" id="creatorNameInput" />
+                  </div>
+                  <div class="form-field">
+                    <label for="creatorSubtitleInput">Creator Role Subtitle</label>
+                    <input type="text" id="creatorSubtitleInput" />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="creatorBioInput">Creator Bio</label>
+                  <textarea id="creatorBioInput" rows="4"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="creatorPhilosophyInput">Creator Philosophy / Quote</label>
+                  <textarea id="creatorPhilosophyInput" rows="3"></textarea>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="creatorGithubInput">GitHub Profile URL</label>
+                    <input type="url" id="creatorGithubInput" />
+                  </div>
+                  <div class="form-field">
+                    <label for="creatorLinkedinInput">LinkedIn URL</label>
+                    <input type="url" id="creatorLinkedinInput" />
+                  </div>
+                  <div class="form-field">
+                    <label for="creatorPortfolioInput">Personal Portfolio URL</label>
+                    <input type="url" id="creatorPortfolioInput" />
+                  </div>
+                  <div class="form-field">
+                    <label for="creatorEmailInput">Contact Email</label>
+                    <input type="email" id="creatorEmailInput" />
+                  </div>
+                </div>
+                <div class="cms-actions-row">
+                  <button type="submit" class="btn btn-pine">Save Brand &amp; About Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- CMS TAB 4: GITHUB SYNC, EXPORT & GEMINI SETTINGS -->
+          <div class="cms-panel" id="cmsPanel-sync" hidden>
+            <div class="cms-two-col">
+              <div class="cms-card">
+                <div class="mono-kicker">GEMINI API ENGINE</div>
+                <h2 class="serif-h2">Gemini Co-Author Settings</h2>
+                <p class="cms-hint" id="geminiEngineStatusLine">Checking server Gemini configuration...</p>
+                <div class="form-field">
+                  <label for="byokGeminiKey">Optional Browser Session Gemini API Key (for GitHub Pages / Static Mode)</label>
+                  <input type="password" id="byokGeminiKey" placeholder="AIza... (stored in sessionStorage only — never committed)" autocomplete="off" />
+                </div>
+                <div class="cms-actions-row">
+                  <button type="button" class="btn btn-pine btn-sm" id="saveByokKeyBtn">Save Session Key</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clearByokKeyBtn">Clear Key</button>
+                </div>
+
+                <hr class="cms-divider" />
+                <div class="mono-kicker">DATA PORTABILITY</div>
+                <h3 class="serif-h3">Export / Import Studio JSON</h3>
+                <p class="cms-hint">All products, screenshots, and creator details live in <code>public/data/studio-content.json</code>.</p>
+                <div class="cms-actions-row">
+                  <button type="button" class="btn btn-brass-outline btn-sm" id="exportJsonBtn">Download studio-content.json</button>
+                  <label class="btn btn-ghost btn-sm" for="importJsonInput">Import JSON</label>
+                  <input type="file" id="importJsonInput" accept="application/json" hidden />
+                  <button type="button" class="btn btn-danger-ghost btn-sm" id="resetDefaultDataBtn">Reset Defaults</button>
+                </div>
+              </div>
+
+              <div class="cms-card">
+                <div class="mono-kicker">GITHUB DIRECT PUBLISH</div>
+                <h2 class="serif-h2">Push Content to GitHub</h2>
+                <p class="cms-hint">
+                  When running locally via <code>npm start</code>, saving automatically updates <code>public/data/studio-content.json</code> on disk. From anywhere online, you can also commit directly to your GitHub repo using a fine-grained GitHub token (contents write access).
+                </p>
+                <div class="form-field">
+                  <label for="ghRepoInput">GitHub Repository (owner/repo)</label>
+                  <input type="text" id="ghRepoInput" value="jdkeloth/CheeLoongStudios" />
+                </div>
+                <div class="form-field">
+                  <label for="ghBranchInput">Branch</label>
+                  <input type="text" id="ghBranchInput" value="main" />
+                </div>
+                <div class="form-field">
+                  <label for="ghTokenInput">GitHub Personal Access Token (Session Only)</label>
+                  <input type="password" id="ghTokenInput" placeholder="github_pat_..." autocomplete="off" />
+                </div>
+                <div class="form-field">
+                  <label for="ghCommitMsgInput">Commit Message</label>
+                  <input type="text" id="ghCommitMsgInput" value="chore(studio): update Chee Loong Studios catalog via Studio CMS" />
+                </div>
+                <div class="cms-actions-row">
+                  <button type="button" class="btn btn-pine btn-sm" id="pushGithubBtn">Commit studio-content.json to GitHub</button>
+                </div>
+                <div id="ghSyncStatus" class="cms-status-note" hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER — Syncra × Adri Structured Brand Footer
+       ========================================================================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-lockup footer-lockup" href="/" data-route="home">
+            <span class="cl-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" width="44" height="44">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="#143C32" stroke="#D8A25E" stroke-width="2.5" />
+                <rect x="8" y="8" width="48" height="48" rx="11" stroke="#D8A25E" stroke-opacity="0.28" stroke-width="1.2" />
+                <path d="M31 20.5C24.4 20.5 19 25.6 19 32C19 38.4 24.4 43.5 31 43.5" stroke="#F7F4EC" stroke-width="4.4" stroke-linecap="round" />
+                <path d="M34.5 19.5V43.5H45.5" stroke="#D8A25E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="44.5" cy="21" r="2.6" fill="#34D399" />
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <span class="brand-name light-text">Chee Loong Studios</span>
+              <span class="brand-sub brass-text">CL App Studios</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Independent software studio crafted by <strong>Keloth Chee Loong Justyn Dylan</strong> — uniting JustTaxLah!, StagePulseSuper, Quiet Horizon, and future creations across Web, Apple, Android, and HarmonyOS.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="mono-kicker brass-text">PRODUCTS</h3>
+          <ul id="footerProductsLinks"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="mono-kicker brass-text">EXPLORE</h3>
+          <ul>
+            <li><a href="/" data-route="home">Studio Home</a></li>
+            <li><a href="/products" data-route="products">All Products</a></li>
+            <li><a href="/platforms" data-route="platforms">Platform Matrix</a></li>
+            <li><a href="/about" data-route="about">About &amp; Creator</a></li>
+            <li><a href="/studio" data-route="studio">Studio CMS (Gemini)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="mono-kicker brass-text">CONNECT</h3>
+          <ul>
+            <li><a href="https://github.com/jdkeloth" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+            <li><a href="https://justynkeloth.online" target="_blank" rel="noopener noreferrer">Portfolio Site &#8599;</a></li>
+            <li><a href="https://www.linkedin.com/in/keloth-chee-loong-justyn-dylan-aa5105180" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></li>
+            <li><a href="https://justynkeloth.wordpress.com" target="_blank" rel="noopener noreferrer">WordPress &#8599;</a></li>
+            <li><a href="mailto:jdkeloth@gmail.com">jdkeloth@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="cl-footer-pill">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#0B4F3E" stroke="#E8BD5B" stroke-width="2.5" />
+            <path d="M31 20.5C24.4 20.5 19 25.6 19 32C19 38.4 24.4 43.5 31 43.5" stroke="#F8FAFC" stroke-width="4.4" stroke-linecap="round" />
+            <path d="M34.5 19.5V43.5H45.5" stroke="#E8BD5B" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="44.5" cy="21" r="2.6" fill="#34D399" />
+          </svg>
+          <span>&copy; <span id="footerYear">2026</span> <strong>CL App Studios</strong> (Chee Loong App Studios)</span>
+        </div>
+        <div class="footer-bottom-meta">
+          <span>Adri &times; Syncra Editorial System</span>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/studio" data-route="studio">Creator Studio CMS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       ACCESSIBLE SCREENSHOT LIGHTBOX MODAL
+       ========================================================================= -->
+  <div id="lightboxModal" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <strong id="lightboxTitle">Screenshot Preview</strong>
+          <p id="lightboxCaption"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="icon-pill" id="lightboxPrevBtn" aria-label="Previous screenshot">&larr;</button>
+          <span class="mono-micro" id="lightboxCounter">1 / 1</span>
+          <button type="button" class="icon-pill" id="lightboxNextBtn" aria-label="Next screenshot">&rarr;</button>
+          <button type="button" class="icon-pill" id="lightboxCloseBtn" aria-label="Close preview">&times;</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
