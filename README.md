@@ -2,6 +2,10 @@
 
 Official multi-product studio platform, Creator About showcase, and **Gemini-assisted Studio CMS** for **Chee Loong App Studios** — created by **Keloth Chee Loong Justyn Dylan**.
 
+- **Live Cloudflare WebApp:** https://chee-loong-studios.clappstudio.workers.dev
+- **Studio CMS & AI Co-Author:** https://chee-loong-studios.clappstudio.workers.dev/studio
+- **About & Creator Page:** https://chee-loong-studios.clappstudio.workers.dev/about
+- **GitHub Repository:** https://github.com/jdkeloth/CheeLoongStudios
 - **Brand Icon & Palette:** Official `CL` emblem (`public/assets/brand/cl-app-studios-logo.svg`) — Deep Studio Pine (`#143C32`), Architectural Brass Gold (`#D8A25E`), Warm Alabaster (`#F7F4EC`), and Studio Emerald Spark (`#34D399`)
 - **Design Heritage:** Squarespace **Adri × Syncra** editorial studio layout (50/50 split showcase, architectural numbered index rows, daylight alabaster + obsidian pine themes)
 

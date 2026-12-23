@@ -139,4 +139,18 @@ test("Cloudflare Worker API responds cleanly on health, content, Gemini draft, e
   assert.equal(spaRes.status, 200);
   const html = await spaRes.text();
   assert.match(html, /Chee Loong Studios/);
+
+  // Verify KV-backed screenshot upload and serving
+  const tinyPngB64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+  const uploadRes = await (await worker.fetch(new Request("https://cl.local/api/studio/upload", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ fileName: "demo.png", dataUrl: `data:image/png;base64,${tinyPngB64}` })
+  }), mockEnv)).json();
+  assert.equal(uploadRes.ok, true);
+  assert.match(uploadRes.url, /^\/api\/studio\/media\//);
+
+  const mediaRes = await worker.fetch(new Request(`https://cl.local${uploadRes.url}`), mockEnv);
+  assert.equal(mediaRes.status, 200);
+  assert.equal(mediaRes.headers.get("Content-Type"), "image/png");
 });

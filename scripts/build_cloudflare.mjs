@@ -13,6 +13,7 @@ const ASSETS_DIR = path.join(WORKER_DIR, "assets");
 const BUNDLE_DIR = path.join(WORKER_DIR, "bundle");
 
 const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID || "e17e99cba981a9eca2369ae0919d5637";
+const STUDIO_KV_ID = process.env.CL_STUDIO_KV_ID || "7af8995bccfb4e3598c2ef3670f7189c";
 const WORKER_NAME = process.env.CL_STUDIO_WORKER_NAME || "chee-loong-studios";
 
 function copyDir(src, dest) {
@@ -42,25 +43,34 @@ const workerConfig = {
   name: WORKER_NAME,
   compatibilityDate: "2026-12-23",
   workersDev: true,
+  observability: {
+    enabled: true,
+    traces: {
+      enabled: true
+    }
+  },
   assets: {
     htmlHandling: "drop-trailing-slash",
     notFoundHandling: "single-page-application",
     runWorkerFirst: ["/api/*"]
   },
   env: {
-    ASSETS: { type: "assets" }
+    ASSETS: { type: "assets" },
+    STUDIO_KV: { type: "kv", id: STUDIO_KV_ID },
+    AI: { type: "ai" }
   },
   manifest: {
+    type: "complete",
     mainModule: "worker.mjs",
-    modules: [
-      { name: "worker.mjs", type: "esm", path: "bundle/worker.mjs" },
-      { name: "gemini-studio.mjs", type: "esm", path: "bundle/gemini-studio.mjs" }
-    ]
+    modules: {
+      "worker.mjs": { type: "esm" },
+      "gemini-studio.mjs": { type: "esm" }
+    }
   }
 };
 
 fs.writeFileSync(
-  path.join(WORKER_DIR, "config.json"),
+  path.join(WORKER_DIR, "worker.config.json"),
   JSON.stringify(workerConfig, null, 2) + "\n"
 );
 

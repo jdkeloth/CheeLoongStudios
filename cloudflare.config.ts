@@ -6,6 +6,12 @@ export default {
     name: "chee-loong-studios",
     compatibilityDate: "2026-12-23",
     workersDev: true,
+    observability: {
+      enabled: true,
+      traces: {
+        enabled: true
+      }
+    },
     assets: {
       htmlHandling: "drop-trailing-slash",
       notFoundHandling: "single-page-application"

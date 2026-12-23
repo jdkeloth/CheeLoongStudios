@@ -17,7 +17,12 @@ export function cleanText(value, maxLen = 400) {
 export function safeUrl(value) {
   const raw = String(value ?? "").trim();
   if (!raw) return "";
-  if (raw.startsWith("assets/") || raw.startsWith("/assets/") || raw.startsWith("data:image/")) {
+  if (
+    raw.startsWith("assets/") ||
+    raw.startsWith("/assets/") ||
+    raw.startsWith("/api/studio/media/") ||
+    raw.startsWith("data:image/")
+  ) {
     return raw;
   }
   try {

@@ -849,20 +849,24 @@ function populateCmsForms() {
     const modeText = serverInfo.persistence === "disk"
       ? "Local Server · Disk Auto-Save"
       : serverInfo.persistence === "kv"
-        ? "Cloudflare Workers · Live KV"
+        ? "Cloudflare Workers · Live Global KV"
         : "Static Mode · Browser + GitHub Push";
     const gemText = serverInfo.geminiConfigured || getByokKey()
-      ? `Gemini (${serverInfo.model || "gemini-helium"}) Ready`
-      : "Smart Structurer Active";
+      ? `Gemini (gemini-helium) Ready`
+      : serverInfo.workersAiReady
+        ? "Cloudflare Edge AI Active · Gemini BYOK Ready"
+        : "Smart Structurer Active";
     runtimeLabel.textContent = `${modeText} · ${gemText}`;
   }
 
   const gemStatus = document.getElementById("geminiEngineStatusLine");
   if (gemStatus) {
     if (serverInfo.geminiConfigured) {
-      gemStatus.textContent = `Server-side GEMINI_API_KEY is active (Model: ${serverInfo.model || "gemini-helium"}). You do not need to enter a browser key.`;
+      gemStatus.textContent = `Server-side GEMINI_API_KEY is active (Model: gemini-helium). You do not need to enter a browser key.`;
     } else if (getByokKey()) {
       gemStatus.textContent = "Using your session-only Gemini API key from this browser tab (never saved to files or GitHub).";
+    } else if (serverInfo.workersAiReady) {
+      gemStatus.textContent = "Built-in Cloudflare Workers AI is live right now with zero setup! Optionally paste a session Gemini API key below (or set GEMINI_API_KEY as a Cloudflare Worker secret) to switch to Google Gemini (gemini-helium).";
     } else {
       gemStatus.textContent = "No server GEMINI_API_KEY detected yet. Set GEMINI_API_KEY in .env (or paste a temporary session key below) for live Gemini Helium AI authoring — Smart Local Structurer works immediately as a built-in fallback.";
     }
